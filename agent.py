@@ -187,7 +187,7 @@ def run_agent(
                 latest_ranking,
             )
         return (
-            "אירעה שגיאה בהפעלת הסוכן. נסה שוב או בדוק את הגדרות המודל והמפתח.",
+            f"אירעה שגיאה בהפעלת הסוכן ({type(exc).__name__}): {exc}",
             traces,
             latest_ranking,
         )
