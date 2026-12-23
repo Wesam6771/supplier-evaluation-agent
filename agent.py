@@ -19,7 +19,7 @@ SYSTEM_PROMPT = """אתה סוכן עזר לקניין/ית להערכת ספק�
 """
 
 DEFAULT_MODELS = [
-    "gemini-2.5-flash",
+    "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
 ]
 
