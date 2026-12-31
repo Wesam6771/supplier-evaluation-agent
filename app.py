@@ -92,7 +92,8 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-prompt = clicked_question or st.chat_input("כתוב שאלה לקניין (למשל פריט, כמות ותאריך יעד)...")
+user_input = st.chat_input("כתוב שאלה לקניין (למשל פריט, כמות ותאריך יעד)...")
+prompt = clicked_question or user_input
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
