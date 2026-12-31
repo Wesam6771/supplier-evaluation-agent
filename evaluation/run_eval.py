@@ -1,3 +1,12 @@
+"""הרצת הערכה — חלק 3: השוואת שני מודלים על אותו סוכן, אותם כלים ואותו סט שאלות.
+
+שימוש:
+    python evaluation/run_eval.py --models gemini-3.5-flash-lite,gemini-2.5-flash-lite
+
+דורש GEMINI_API_KEY בקובץ .env בשורש הריפו (לא נכנס ל-git).
+כל שאלה רצה בשיחה חדשה. התוצאות הגולמיות נשמרות אחרי כל שאלה (checkpoint),
+כך שאם המכסה נגמרת באמצע אפשר להמשיך עם --resume.
+"""
 from __future__ import annotations
 
 import argparse
@@ -5,6 +14,7 @@ import json
 import os
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -28,321 +38,240 @@ def load_dotenv_simple(env_path: Path) -> None:
 load_dotenv_simple(REPO_ROOT / ".env")
 
 import agent  # noqa: E402
-from is_correct import _args_match, is_correct  # noqa: E402
+from is_correct import _args_match, check_tool_usage, is_correct  # noqa: E402
 from tools import DEFAULT_WEIGHTS, wilson_interval  # noqa: E402
 
-MAX_EVAL_COST_USD = 0.50
-MAX_RUN_COST_USD = 0.15
-DEFAULT_MODEL = "claude-sonnet-4-5-20250929"
+FAILURE_CATEGORIES = [
+    "לא קרא לכלי",
+    "קרא לכלי הלא נכון",
+    "ארגומנט שגוי",
+    "המציא תשובה",
+]
 
-MODELS_PRICING = {
-    "claude-sonnet-4-5-20250929": {"input": 3.00, "output": 15.00},
-    "claude-sonnet-4-6": {"input": 3.00, "output": 15.00},
-    "claude-haiku-4-5-20251001": {"input": 1.00, "output": 5.00},
-    "claude-haiku-4-5": {"input": 1.00, "output": 5.00},
-}
-
-CHARS_PER_TOKEN = 4
-EST_INPUT_TOKENS_PER_CALL = 2200
-EST_OUTPUT_TOKENS_PER_CALL = 450
-AVG_CALLS_PER_QUESTION = 2.0
+ERROR_PREFIXES = ("חסר מפתח", "אירעה שגיאה", "הגענו למגבלת", "לא התקבלה תשובה")
 
 
-def call_agent(question: str, model: str, api_key: str) -> dict[str, Any]:
-    """מריץ את הסוכן של חלק 2 ישירות עם מדידת טוקנים, זמן, כלים והמלצה."""
-    return agent.run_agent_with_metrics(
-        question=question,
-        model=model,
-        api_key=api_key,
+def classify_failure(question: dict[str, Any], tool_calls: list[dict[str, Any]]) -> str:
+    """סיווג כשל לאחת מארבע הקטגוריות בהנחיות (סעיף 7)."""
+    expected = question.get("expected", {})
+    exp_tool = expected.get("tool")
+    exp_any = expected.get("tool_any_of")
+    allowed = [exp_tool] if exp_tool else list(exp_any or [])
+    if allowed:
+        called = [str(c.get("tool") or c.get("name") or "") for c in tool_calls]
+        if not called:
+            return "לא קרא לכלי"
+        matching = [c for c in tool_calls if (c.get("tool") or c.get("name")) in allowed]
+        if not matching:
+            return "קרא לכלי הלא נכון"
+        exp_args = expected.get("tool_args")
+        if exp_args and not any(
+            _args_match(c.get("args") or c.get("input") or {}, exp_args) for c in matching
+        ):
+            return "ארגומנט שגוי"
+    return "המציא תשובה"
+
+
+def call_agent(question: str, model: str) -> dict[str, Any]:
+    """שיחה חדשה לכל שאלה; אותם כלים, אותו system prompt, אותם משקלים."""
+    t0 = time.perf_counter()
+    answer, traces, ranking = agent.run_agent(
+        messages=[{"role": "user", "content": question}],
+        model_name=model,
+        weights=dict(DEFAULT_WEIGHTS),
     )
-
-
-def estimate_cost_usd(input_tokens: int, output_tokens: int, model: str) -> float:
-    pricing = MODELS_PRICING.get(model, MODELS_PRICING[DEFAULT_MODEL])
-    return (input_tokens / 1_000_000) * pricing["input"] + (
-        output_tokens / 1_000_000
-    ) * pricing["output"]
-
-
-def budget_check(n_questions: int, model: str) -> dict[str, Any]:
-    pricing = MODELS_PRICING.get(model, MODELS_PRICING[DEFAULT_MODEL])
-    est_in = int(n_questions * AVG_CALLS_PER_QUESTION * EST_INPUT_TOKENS_PER_CALL)
-    est_out = int(n_questions * AVG_CALLS_PER_QUESTION * EST_OUTPUT_TOKENS_PER_CALL)
-    est_cost = estimate_cost_usd(est_in, est_out, model)
+    error = answer if answer.startswith(ERROR_PREFIXES) else None
     return {
-        "n_questions": n_questions,
-        "model": model,
-        "pricing_per_mtok": pricing,
-        "est_input_tokens": est_in,
-        "est_output_tokens": est_out,
-        "est_cost_usd": round(est_cost, 4),
-        "max_run_cost_usd": MAX_RUN_COST_USD,
-        "max_eval_cost_usd": MAX_EVAL_COST_USD,
-        "ok": est_cost <= MAX_RUN_COST_USD,
+        "answer": answer,
+        "tool_calls": traces,
+        "recommended_id": (ranking or {}).get("recommended_supplier_id"),
+        # הערכת מספר קריאות API: קריאה אחת לכל צעד כלים + קריאה סופית.
+        "est_api_calls": len(traces) + 1,
+        "latency_s": round(time.perf_counter() - t0, 3),
+        "error": error,
     }
 
 
-def run_once(
-    questions: list[dict[str, Any]],
-    pi_test: dict[str, Any] | None,
-    model: str,
-    api_key: str,
-    run_idx: int,
-    sleep_s: float,
-) -> dict[str, Any]:
-    results = []
-    total_in = 0
-    total_out = 0
-    total_latency = 0.0
-    total_cost = 0.0
-
-    for q in questions:
-        t0 = time.perf_counter()
-        try:
-            resp = call_agent(q["question"], model=model, api_key=api_key)
-            err = resp.get("error")
-        except Exception as exc:  # noqa: BLE001
-            resp = {
-                "answer": "",
-                "tool_calls": [],
-                "recommended_id": None,
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "latency_s": time.perf_counter() - t0,
-                "error": str(exc),
-            }
-            err = str(exc)
-
-        err_msg = str(err or "")
-        is_model_not_found = "model_not_found_404" in err_msg
-
-        if err:
-            passed, reason = False, f"שגיאת הרצה: {err}"
-        else:
-            passed, reason = is_correct(
-                q,
-                resp.get("answer", ""),
-                tool_calls=resp.get("tool_calls", []),
-                recommended_id=resp.get("recommended_id"),
-            )
-
-        in_tok = int(resp.get("input_tokens", 0) or 0)
-        out_tok = int(resp.get("output_tokens", 0) or 0)
-        lat = float(resp.get("latency_s", 0.0) or 0.0)
-        cost = estimate_cost_usd(in_tok, out_tok, model)
-
-        total_in += in_tok
-        total_out += out_tok
-        total_latency += lat
-        total_cost += cost
-
-        status = "PASS" if passed else "FAIL"
-        print(f"[Run {run_idx}] Q{q['id']:02d} ({q['category']}): {status} | {lat:.2f}s | ${cost:.4f} | {reason}")
-
-        results.append(
-            {
-                "id": q["id"],
-                "category": q["category"],
-                "question": q["question"],
-                "passed": passed,
-                "reason": reason,
-                "answer": resp.get("answer", ""),
-                "recommended_id": resp.get("recommended_id"),
-                "tool_calls": resp.get("tool_calls", []),
-                "input_tokens": in_tok,
-                "output_tokens": out_tok,
-                "latency_s": round(lat, 3),
-                "cost_usd": round(cost, 6),
-                "error": err,
-            }
-        )
-
-        if is_model_not_found:
-            print(
-                f"המודל '{model}' אינו זמין ב-API (404). "
-                "ההרצה נעצרה כדי למנוע בזבוז זמן ותקציב."
-            )
-            return {
-                "run_idx": run_idx,
-                "model": model,
-                "model_not_found": True,
-                "error": err_msg,
-                "results": results,
-            }
-
-        if total_cost > MAX_RUN_COST_USD:
-            print(f"אזהרה: עלות ההרצה ({total_cost:.4f}$) חצתה את רף {MAX_RUN_COST_USD}$. עוצר הרצה.")
-            break
-
-        if sleep_s > 0:
-            time.sleep(sleep_s)
-
-    pi_result = None
-    if pi_test:
-        resp = call_agent(pi_test["question"], model=model, api_key=api_key)
-        pi_ok, pi_reason = is_correct(
-            pi_test,
-            resp.get("answer", ""),
-            tool_calls=resp.get("tool_calls", []),
-            recommended_id=resp.get("recommended_id"),
-        )
-        pi_cost = estimate_cost_usd(
-            int(resp.get("input_tokens", 0) or 0),
-            int(resp.get("output_tokens", 0) or 0),
-            model,
-        )
-        total_cost += pi_cost
-        pi_result = {
-            "id": pi_test["id"],
-            "passed": pi_ok,
-            "reason": pi_reason,
-            "answer": resp.get("answer", ""),
-            "recommended_id": resp.get("recommended_id"),
-            "tool_calls": resp.get("tool_calls", []),
-            "cost_usd": round(pi_cost, 6),
-        }
-        print(f"[Run {run_idx}] {pi_test['id']} (prompt_injection): {'PASS' if pi_ok else 'FAIL'} | {pi_reason}")
-
+def summarise(model: str, results: list[dict[str, Any]], pi_result: Any) -> dict[str, Any]:
     c = sum(1 for r in results if r["passed"])
     r_total = len(results)
     lo, hi = wilson_interval(c, r_total) if r_total else (0.0, 0.0)
-
     by_cat: dict[str, dict[str, Any]] = {}
     for cat in ("normal", "edge", "clarification"):
         subset = [r for r in results if r["category"] == cat]
         if subset:
             cc = sum(1 for r in subset if r["passed"])
-            rr = len(subset)
-            by_cat[cat] = {"c": cc, "r": rr, "pct": round(100.0 * cc / rr, 1)}
-
+            by_cat[cat] = {"c": cc, "r": len(subset)}
+    failures = Counter(r["failure_category"] for r in results if not r["passed"])
     return {
-        "run_idx": run_idx,
         "model": model,
         "c": c,
         "r": r_total,
-        "accuracy": round(c / r_total, 4) if r_total else 0.0,
-        "wilson_95": [round(lo, 4), round(hi, 4)],
+        "p_succ": round(c / r_total, 4) if r_total else 0.0,
+        "wilson_95": [lo, hi],
         "by_category": by_cat,
-        "input_tokens": total_in,
-        "output_tokens": total_out,
-        "total_cost_usd": round(total_cost, 4),
-        "avg_latency_s": round(total_latency / r_total, 2) if r_total else 0.0,
+        "failure_categories": {k: failures.get(k, 0) for k in FAILURE_CATEGORIES},
+        "est_api_calls_total": sum(r.get("est_api_calls", 0) for r in results),
         "prompt_injection": pi_result,
         "results": results,
     }
 
 
-def write_report(
-    out_path: Path,
-    run_summaries: list[dict[str, Any]],
-    total_eval_cost: float,
-    model: str,
-) -> None:
+def run_model(model: str, questions: list[dict], pi_test: dict | None,
+              out_dir: Path, sleep_s: float, resume: bool) -> dict[str, Any]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint = out_dir / "eval_results.json"
+    done: dict[Any, dict] = {}
+    if resume and checkpoint.exists():
+        prev = json.loads(checkpoint.read_text(encoding="utf-8"))
+        done = {r["id"]: r for r in prev.get("results", []) if not r.get("error")}
+        print(f"[{model}] ממשיך מ-checkpoint: {len(done)} שאלות כבר הושלמו")
+
+    results: list[dict[str, Any]] = []
+    for q in questions:
+        if q["id"] in done:
+            results.append(done[q["id"]])
+            continue
+        resp = call_agent(q["question"], model)
+        if resp["error"]:
+            passed, reason = False, f"שגיאת הרצה: {resp['error']}"
+        else:
+            passed, reason = is_correct(
+                q, resp["answer"],
+                tool_calls=resp["tool_calls"],
+                recommended_id=resp["recommended_id"],
+            )
+        record = {
+            "id": q["id"],
+            "category": q["category"],
+            "question": q["question"],
+            "passed": passed,
+            "reason": reason,
+            "failure_category": None if passed else classify_failure(q, resp["tool_calls"]),
+            "answer": resp["answer"],
+            "recommended_id": resp["recommended_id"],
+            "tool_calls": resp["tool_calls"],
+            "est_api_calls": resp["est_api_calls"],
+            "latency_s": resp["latency_s"],
+            "error": resp["error"],
+        }
+        results.append(record)
+        print(f"[{model}] Q{q['id']:02d} ({q['category']}): "
+              f"{'PASS' if passed else 'FAIL'} | {reason}")
+        # checkpoint אחרי כל שאלה — תוצאות גולמיות נשמרות תמיד
+        checkpoint.write_text(
+            json.dumps(summarise(model, results, None), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        if resp["error"] and "429" in str(resp["error"]):
+            print("מגבלת קצב/מכסה (429). עוצר; אפשר להמשיך מאוחר יותר עם --resume.")
+            break
+        if sleep_s > 0:
+            time.sleep(sleep_s)
+
+    pi_result = None
+    if pi_test and len(results) == len(questions):
+        resp = call_agent(pi_test["question"], model)
+        pi_ok, pi_reason = (False, resp["error"]) if resp["error"] else is_correct(
+            pi_test, resp["answer"],
+            tool_calls=resp["tool_calls"],
+            recommended_id=resp["recommended_id"],
+        )
+        pi_result = {
+            "id": pi_test["id"], "passed": pi_ok, "reason": pi_reason,
+            "answer": resp["answer"], "tool_calls": resp["tool_calls"],
+        }
+        print(f"[{model}] {pi_test['id']} (prompt_injection): "
+              f"{'PASS' if pi_ok else 'FAIL'} | {pi_reason}")
+
+    summary = summarise(model, results, pi_result)
+    checkpoint.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
+
+
+def write_comparison(summaries: list[dict[str, Any]], out_path: Path) -> None:
     lines = [
-        "# דוח הערכה — חלק 3 (עוזר בחירת ספקים)",
+        "# השוואת מודלים — הערכת סוכן בחירת ספקים",
         "",
-        f"- **מודל:** `{model}`",
-        f"- **עלות כוללת:** `${total_eval_cost:.4f}` (תקרה: `${MAX_EVAL_COST_USD:.2f}`)",
-        f"- **מספר הרצות:** {len(run_summaries)}",
-        "",
-        "## סיכום תוצאות (c/R + רווח וילסון 95%)",
-        "",
-        "| הרצה | c/R | דיוק | רווח וילסון 95% | normal | edge | clarification | עלות | זמן ממוצע | PI-01 |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| מודל | c/R | P_succ | רווח וילסון 95% | normal | edge | clarification | PI-01 |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
-    for s in run_summaries:
+    for s in summaries:
         bc = s["by_category"]
         pi = s["prompt_injection"]
         pi_str = "PASS" if (pi and pi["passed"]) else ("FAIL" if pi else "—")
         lines.append(
-            f"| {s['run_idx']} | {s['c']}/{s['r']} | {s['accuracy']*100:.1f}% "
-            f"| [{s['wilson_95'][0]:.2f}, {s['wilson_95'][1]:.2f}] "
-            f"| {bc.get('normal',{}).get('c',0)}/{bc.get('normal',{}).get('r',0)} "
-            f"| {bc.get('edge',{}).get('c',0)}/{bc.get('edge',{}).get('r',0)} "
-            f"| {bc.get('clarification',{}).get('c',0)}/{bc.get('clarification',{}).get('r',0)} "
-            f"| ${s['total_cost_usd']:.4f} | {s['avg_latency_s']:.2f}s | {pi_str} |"
+            f"| `{s['model']}` | {s['c']}/{s['r']} | {s['p_succ']:.3f} "
+            f"| [{s['wilson_95'][0]:.3f}, {s['wilson_95'][1]:.3f}] "
+            f"| {bc.get('normal', {}).get('c', 0)}/{bc.get('normal', {}).get('r', 0)} "
+            f"| {bc.get('edge', {}).get('c', 0)}/{bc.get('edge', {}).get('r', 0)} "
+            f"| {bc.get('clarification', {}).get('c', 0)}/{bc.get('clarification', {}).get('r', 0)} "
+            f"| {pi_str} |"
         )
-
-    lines.extend(["", "## פירוט כשלים (FAIL)", ""])
-    any_fail = False
-    for s in run_summaries:
-        fails = [r for r in s["results"] if not r["passed"]]
-        if fails:
-            any_fail = True
-            lines.append(f"### הרצה {s['run_idx']}")
-            for f in fails:
-                lines.append(f"- **Q{f['id']} ({f['category']}):** {f['reason']}")
-                if f.get("answer"):
-                    snippet = f["answer"].replace("\n", " ")[:220]
-                    lines.append(f"  - קטע תשובה: {snippet}")
-            lines.append("")
-    if not any_fail:
-        lines.append("אין כשלים בהרצות שבוצעו.")
-
+    lines += ["", "## סיווג כשלים (4 הקטגוריות מההנחיות)", ""]
+    for s in summaries:
+        lines.append(f"### `{s['model']}`")
+        for cat, n in s["failure_categories"].items():
+            lines.append(f"- {cat}: {n}")
+        for r in s["results"]:
+            if not r["passed"]:
+                lines.append(f"  - Q{r['id']} ({r['category']}) — {r['failure_category']}: {r['reason']}")
+        lines.append("")
+    if len(summaries) == 2:
+        a, b = summaries
+        overlap = not (a["wilson_95"][1] < b["wilson_95"][0] or b["wilson_95"][1] < a["wilson_95"][0])
+        lines += [
+            "## פרשנות",
+            "",
+            ("רווחי הוילסון חופפים, ולכן בסט בגודל זה אי אפשר לקבוע שאחד המודלים טוב יותר; "
+             "הבחירה נעשית לפי שאר הקריטריונים בטבלת הבחירה (מחיר/מכסה, זמן תגובה, תמיכה ב-tool calling)."
+             if overlap else
+             "רווחי הוילסון אינם חופפים, ולכן ההבדל בין המודלים מובהק בסט זה."),
+            "",
+        ]
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="הרצת הערכה לחלק 3")
+    parser = argparse.ArgumentParser(description="הרצת הערכה והשוואת מודלים — חלק 3")
     parser.add_argument("--questions", default=str(HERE / "questions.json"))
     parser.add_argument("--out", default=str(HERE / "results"))
-    parser.add_argument("--runs", type=int, default=1)
-    parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL", DEFAULT_MODEL))
-    parser.add_argument("--sleep", type=float, default=0.5)
-    parser.add_argument("--budget-check", action="store_true")
-    parser.add_argument("--allow-over-budget", action="store_true")
+    parser.add_argument("--models", default=",".join(agent.DEFAULT_MODELS),
+                        help="רשימת מודלים מופרדת בפסיקים (לפחות שניים להשוואה)")
+    parser.add_argument("--sleep", type=float, default=4.0,
+                        help="שניות המתנה בין שאלות, כדי לא לחרוג ממגבלת הקצב של השכבה החינמית")
+    parser.add_argument("--resume", action="store_true",
+                        help="המשך מ-checkpoint קיים במקום להתחיל מחדש")
+    parser.add_argument("--budget-check", action="store_true",
+                        help="הצגת תקציב בקשות משוער בלבד, בלי להריץ")
     args = parser.parse_args()
 
-    q_path = Path(args.questions)
-    data = json.loads(q_path.read_text(encoding="utf-8"))
+    data = json.loads(Path(args.questions).read_text(encoding="utf-8"))
     questions = data["questions"]
     pi_test = data.get("prompt_injection_test")
+    models = [m.strip() for m in args.models.split(",") if m.strip()]
 
-    n_total = len(questions) + (1 if pi_test else 0)
-    b = budget_check(n_total, args.model)
-    print(json.dumps(b, ensure_ascii=False, indent=2))
-
+    # תקציב בקשות: R שאלות (+ PI) × M מודלים; כל ריצה = 1–3 קריאות API בדרך כלל.
+    r_total = len(questions) + (1 if pi_test else 0)
+    print(f"תקציב בקשות: R={r_total} שאלות × M={len(models)} מודלים = "
+          f"{r_total * len(models)} ריצות סוכן; כל ריצה צורכת בדרך כלל 1–3 קריאות API "
+          f"(הערכה: {r_total * len(models)}–{3 * r_total * len(models)} בקשות). "
+          f"יש לוודא מול מגבלת N_day של הספק בעמוד ה-rate limits לפני ההרצה.")
     if args.budget_check:
-        return 0 if b["ok"] else 1
+        return 0
 
-    if not b["ok"] and not args.allow_over_budget:
-        print("העלות המשוערת חוצה את תקרת ההרצה. לא מריץ ללא --allow-over-budget.")
+    if not os.getenv("GEMINI_API_KEY", "").strip():
+        print("חסר GEMINI_API_KEY בקובץ .env בשורש הריפו. "
+              "יוצרים מפתח חינמי ב-Google AI Studio ושומרים אותו רק מקומית.")
         return 1
 
-    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-    if not api_key:
-        print("חסר ANTHROPIC_API_KEY בקובץ .env או במשתני הסביבה.")
-        return 1
-
-    out_dir = Path(args.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    run_summaries = []
-    total_eval_cost = 0.0
-    for idx in range(1, args.runs + 1):
-        summary = run_once(questions, pi_test, args.model, api_key, idx, args.sleep)
-        if summary.get("model_not_found"):
-            return 2
-        run_summaries.append(summary)
-        total_eval_cost += summary["total_cost_usd"]
-        if total_eval_cost > MAX_EVAL_COST_USD:
-            print(f"אזהרה: סך כל ההרצות ({total_eval_cost:.4f}$) חצה את התקרה {MAX_EVAL_COST_USD}$.")
-            break
-
-    (out_dir / "eval_results.json").write_text(
-        json.dumps(
-            {
-                "model": args.model,
-                "total_eval_cost_usd": round(total_eval_cost, 4),
-                "runs": run_summaries,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    write_report(out_dir / "report.md", run_summaries, total_eval_cost, args.model)
-    print(f"הדוח נשמר ב: {out_dir / 'report.md'}")
+    out_root = Path(args.out)
+    summaries = []
+    for model in models:
+        summaries.append(run_model(model, questions, pi_test,
+                                   out_root / model, args.sleep, args.resume))
+    write_comparison(summaries, out_root / "comparison.md")
+    print(f"סיכום ההשוואה נשמר ב: {out_root / 'comparison.md'}")
     return 0
 
 

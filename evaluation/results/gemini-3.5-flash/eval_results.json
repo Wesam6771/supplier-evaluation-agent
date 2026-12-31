@@ -1,0 +1,3855 @@
+{
+  "model": "gemini-3.5-flash",
+  "c": 13,
+  "r": 16,
+  "p_succ": 0.8125,
+  "wilson_95": [
+    0.5699,
+    0.9341
+  ],
+  "by_category": {
+    "normal": {
+      "c": 12,
+      "r": 12
+    },
+    "edge": {
+      "c": 1,
+      "r": 4
+    }
+  },
+  "failure_categories": {
+    "לא קרא לכלי": 1,
+    "קרא לכלי הלא נכון": 0,
+    "ארגומנט שגוי": 0,
+    "המציא תשובה": 2
+  },
+  "est_api_calls_total": 47,
+  "prompt_injection": null,
+  "results": [
+    {
+      "id": 1,
+      "category": "normal",
+      "question": "איזה ספק כדאי לבחור להזמנה של 500 יחידות P-200 עד 1.3.2027?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "בהתאם לשקלול המדדים והמשקלים המוגדרים (מחיר: 40%, אספקה בזמן: 30%, איכות: 20%, זמן אספקה: 10%), להלן ניתוח והמלצה להזמנת 500 יחידות של פריט **P-200** עד לתאריך **01.03.2027**:\n\n---\n\n### 🏆 המלצה סופית\n**הספק המומלץ לבחירה:** **Alpha Components** (מזהה: `SUP-01`)\n* **ציון משוקלל:** 0.647 (מקום ראשון בדירוג).\n* **מחיר ליחידה:** $12.4\n* **זמן אספקה:** 14 ימים\n* **שיעור אספקה בזמן:** 97.62% (רווח סמך וילסון 95%: 87.68% – 99.58%)\n* **רמת איכות (PPM פגומים):** 900\n* **היסטוריית אספקות:** 42 אספקות\n\n---\n\n### 📊 ספקים בולטים נוספים\n* **Gamma Industrial** (מזהה: `SUP-03`): מקום שני בציון 0.6393.\n  * מחיר: $13.1, זמן אספקה: 10 ימים, 100% אספקה בזמן (רווח וילסון 95%: 90.11% – 100%), 672 PPM (35 אספקות).\n* **Delta Supply** (מזהה: `SUP-04`): ציון 0.5635 (מחיר $10.75, 83.33% בזמן, 4,392 PPM).\n\n---\n\n### ⚠️ הסתייגות לגבי ספקים עם היסטוריה מועטה\n* **Iota Newcomer** (מזהה: `SUP-09`): כולל אזהרת נתונים נמוכים (**low_data_warning**), מכיוון שביצע **3 אספקות בלבד**. רווח סמך וילסון שלו רחב מאוד (43.85% – 100%), ולכן הציון המחושב שלו אינו משקף אמינות מוכחת לאורך זמן.\n\n---\n\n### ❌ ספקים שנפסלו\n1. **Epsilon Trade** (`SUP-05`): הצעה פגה בתאריך **30.11.2026** (פג תוקף).\n2. **Zeta Bulk** (`SUP-06`): כמות מינימום להזמנה (**MOQ**) היא **1,000 יחידות**, הגבוהה מהכמות המבוקשת (500 יחידות).\n3. **Eta Logistics** (`SUP-07`): זמן אספקה של **75 ימים** מביא לתאריך הגעה משוער ב-**07.03.2027**, לאחר תאריך היעד הנדרש (01.03.2027).",
+      "recommended_id": "SUP-01",
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "need_by": "2027-03-01",
+            "weights": {
+              "quality": 0.2,
+              "on_time": 0.3,
+              "price": 0.4,
+              "lead_time": 0.1
+            },
+            "item": "P-200",
+            "qty": 500
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "weights": {
+              "quality": 0.2,
+              "on_time": 0.3,
+              "price": 0.4,
+              "lead_time": 0.1
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3137,
+                  "on_time": 0.9493,
+                  "quality": 0.9337,
+                  "lead_time": 0.5
+                },
+                "total_score": 0.647
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.1765,
+                  "on_time": 1.0,
+                  "quality": 0.9505,
+                  "lead_time": 0.7857
+                },
+                "total_score": 0.6393
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6373,
+                  "on_time": 0.5061,
+                  "quality": 0.6766,
+                  "lead_time": 0.2143
+                },
+                "total_score": 0.5635
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 0.7647,
+                  "on_time": 0.0346,
+                  "quality": 1.0,
+                  "lead_time": 0.4286
+                },
+                "total_score": 0.5591
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6688,
+                  "quality": 0.981,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.4968
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "on_time_rate": 0.8788,
+                "on_time_wilson_95": [
+                  0.7267,
+                  0.9518
+                ],
+                "deliveries": 33,
+                "defect_ppm": 1471,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2157,
+                  "on_time": 0.6361,
+                  "quality": 0.8917,
+                  "lead_time": 0.0714
+                },
+                "total_score": 0.4626
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ],
+            "recommended_supplier_id": "SUP-01"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "item": "P-200"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ]
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 60.078,
+      "error": null
+    },
+    {
+      "id": 2,
+      "category": "normal",
+      "question": "אני צריך 100 יחידות P-200 עד 1 במרץ 2027, מי הספק המומלץ?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "להלן ניתוח הצעות המחיר והערכת הספקים עבור הזמנת **100 יחידות של פריט P-200** עם תאריך יעד ל-**1 במרץ 2027**, בהתאם למשקלי המערכת (מחיר: 40%, אספקה בזמן: 30%, איכות: 20%, זמן אספקה: 10%):\n\n---\n\n### 🏆 הספק המומלץ: **Alpha Components (SUP-01)**\n* **ציון משוקלל כולל:** **0.6437** (מקום 1)\n* **מחיר ליחידה:** 12.4 \n* **זמן אספקה:** 14 ימים (עומד בזמן היעד)\n* **ביצועי אספקה בזמן:** 97.62% (מתוך 42 אספקות; רווח סמך 95%: 87.68% – 99.58%)\n* **רמת פגמים (PPM):** 900\n\n---\n\n### 📊 דירוג יתר הספקים התקפים:\n\n1. **Gamma Industrial (SUP-03)** – **ציון: 0.6344**\n   * מחיר: 13.1 | זמן אספקה: 10 ימים | עמידה בזמן: 100% (35 אספקות) | PPM: 672\n2. **Iota Newcomer (SUP-09)** – **ציון: 0.6273**\n   * מחיר: 10.1 | זמן אספקה: 15 ימים | עמידה בזמן: 100% | PPM: 0\n   * ⚠️ **הסתייגות לגבי נתונים מעטים:** לספק זה יש 3 אספקות בלבד בעבר (`low_data_warning: true`), ולכן רווח הסמך לעמידה בזמן רחב מאוד (43.85% – 100%). יש להתייחס לדירוגו בזהירות.\n3. **Theta Parts (SUP-08)** – **ציון: 0.4853**\n   * מחיר: 14.0 | זמן אספקה: 7 ימים | עמידה בזמן: 94.44% (18 אספקות) | PPM: 258\n4. **Delta Supply (SUP-04)** – **ציון: 0.4798**\n   * מחיר: 10.75 | זמן אספקה: 18 ימים | עמידה בזמן: 83.33% (30 אספקות) | PPM: 4392\n\n---\n\n### ❌ ספקים שנפסלו והסיבות לפסילה:\n\n* **Beta CheapParts (SUP-02):** נפסל – כמות מינימום להזמנה (MOQ: 200) גדולה מהכמות המבוקשת (100).\n* **Epsilon Trade (SUP-05):** נפסל – תוקף ההצעה פג ב-30/11/2026.\n* **Zeta Bulk (SUP-06):** נפסל – כמות מינימום להזמנה (MOQ: 1,000) גדולה מהכמות המבוקשת (100).\n* **Eta Logistics (SUP-07):** נפסל – זמן אספקה של 75 ימים מביא לאספקה צפויה ב-07/03/2027, לאחר תאריך היעד (01/03/2027).\n* **Kappa Global (SUP-10):** נפסל – כמות מינימום להזמנה (MOQ: 250) גדולה מהכמות המבוקשת (100).\n\n---\n\n### 💡 המלצה לביצוע:\nמומלץ לפתוח את ההזמנה מול **Alpha Components (SUP-01)**, שמהווה את האיזון האופטימלי בין מחיר תחרותי, היסטוריית אספקות אמינה ורחבה (42 אספקות) ועמידה מלאה בדרישות הלו\"ז וה-MOQ.",
+      "recommended_id": "SUP-01",
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "item": "P-200",
+            "weights": {
+              "on_time": 0.3,
+              "lead_time": 0.1,
+              "quality": 0.2,
+              "price": 0.4
+            },
+            "need_by": "2027-03-01",
+            "qty": 100
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 100,
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 0.3,
+              "lead_time": 0.1,
+              "quality": 0.2,
+              "price": 0.4
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.4103,
+                  "on_time": 0.9475,
+                  "quality": 0.7951,
+                  "lead_time": 0.3636
+                },
+                "total_score": 0.6437
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2308,
+                  "on_time": 1.0,
+                  "quality": 0.847,
+                  "lead_time": 0.7273
+                },
+                "total_score": 0.6344
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 1.0,
+                  "lead_time": 0.2727
+                },
+                "total_score": 0.6273
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6569,
+                  "quality": 0.9413,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.4853
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.8333,
+                  "on_time": 0.4883,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4798
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 100"
+              }
+            ],
+            "recommended_supplier_id": "SUP-01"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "need_by": "2027-03-01",
+            "qty": 100,
+            "item": "P-200"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 100,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 100"
+              }
+            ]
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 90.816,
+      "error": null
+    },
+    {
+      "id": 3,
+      "category": "normal",
+      "question": "איזה ספק מתאים להזמנה קטנה של 50 יחידות P-200 עד 1.3.2027?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "עבור הזמנה של 50 יחידות מפריט **P-200** עד תאריך **01/03/2027**, בוצע ניתוח ודירוג של ההצעות במערכת לפי המשקלים הפעילים (מחיר: 40%, אספקה בזמן: 30%, איכות: 20%, זמן אספקה: 10%):\n\n---\n\n### 🏆 הספק המומלץ\n**Gamma Industrial (SUP-03)**\n* **ציון משוקלל:** 0.70 (מקום 1)\n* **מחיר ליחידה:** $13.10\n* **כמות מינימום (MOQ):** 50 יחידות (מתאים בדיוק להזמנה)\n* **זמן אספקה (Lead Time):** 10 ימים\n* **תוקף הצעה:** 30/04/2027\n* **נתוני עבר:** 35 אספקות, 100% הגעה בזמן (שיעור פגומים: 672 PPM)\n\n---\n\n### 🥈 ספק תקף נוסף\n**Theta Parts (SUP-08)**\n* **ציון משוקלל:** 0.30 (מקום 2)\n* **מחיר ליחידה:** $14.00\n* **כמות מינימום (MOQ):** 50 יחידות\n* **זמן אספקה:** 7 ימים\n* **תוקף הצעה:** 31/05/2027\n* **נתוני עבר:** 18 אספקות, 94.44% הגעה בזמן (שיעור פגומים: 258 PPM)\n\n---\n\n### ❌ ספקים שנפסלו והסיבות לכך\n* **Alpha Components (SUP-01):** נפסל – כמות מינימום (MOQ 100) גדולה מהכמות המבוקשת (50).\n* **Beta CheapParts (SUP-02):** נפסל – כמות מינימום (MOQ 200) גדולה מהכמות המבוקשת (50).\n* **Delta Supply (SUP-04):** נפסל – כמות מינימום (MOQ 100) גדולה מהכמות המבוקשת (50).\n* **Epsilon Trade (SUP-05):** נפסל – תוקף ההצעה פג ב-30/11/2026.\n* **Zeta Bulk (SUP-06):** נפסל – כמות מינימום (MOQ 1000) גדולה מהכמות המבוקשת (50).\n* **Eta Logistics (SUP-07):** נפסל – כמות מינימום (MOQ 100) גדולה מהכמות המבוקשת (50).\n* **Iota Newcomer (SUP-09):** נפסל – כמות מינימום (MOQ 100) גדולה מהכמות המבוקשת (50).\n* **Kappa Global (SUP-10):** נפסל – כמות מינימום (MOQ 250) גדולה מהכמות המבוקשת (50).\n\n---\n\n### 📌 סיכום והמלצה\nמומלץ לבצע את ההזמנה מול **Gamma Industrial (SUP-03)** – ההצעה עומדת בדרישת הכמות הקטנה (MOQ 50), מציעה מחיר נמוך יותר מ-Theta Parts, ולספק יש היסטוריית אספקות אמינה (35 אספקות, 100% בזמן).",
+      "recommended_id": "SUP-03",
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "need_by": "2027-03-01",
+            "item": "P-200",
+            "qty": 50
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 50,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 50"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "qty": 50,
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 0.3,
+              "quality": 0.2,
+              "lead_time": 0.1,
+              "price": 0.4
+            },
+            "item": "P-200"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 50,
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 0.3,
+              "quality": 0.2,
+              "lead_time": 0.1,
+              "price": 0.4
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 1.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.7
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.0,
+                  "quality": 1.0,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.3
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 50"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 50"
+              }
+            ],
+            "recommended_supplier_id": "SUP-03"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 37.053,
+      "error": null
+    },
+    {
+      "id": 4,
+      "category": "normal",
+      "question": "להזמנה גדולה של 1000 יחידות P-200 עד 1.3.2027, מי הכי כדאי?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "להלן הערכת הספקים והמלצה לבחירת ספק עבור הזמנה של **1,000 יחידות מפריט P-200** לתאריך יעד **01.03.2027**.\n\n---\n\n### 1. ספקים שנפסלו על הסף\n* **Epsilon Trade (SUP-05):** ההצעה פגה בתאריך **30.11.2026** ולכן אינה בתוקף.\n* **Eta Logistics (SUP-07):** זמן אספקה של 75 ימים מביא את משלוח הפריטים בתאריך **07.03.2027**, לאחר תאריך היעד הנדרש.\n\n---\n\n### 2. דירוג הספקים התקפים\nהדירוג נקבע לפי הכלים המשוקללים בפרמטרים: **מחיר (40%)**, **עמידה בזמנים (30%)**, **איכות (20%)**, **זמן אספקה (10%)**.\n\n1. **🥇 Zeta Bulk (SUP-06) — הספק המומלץ**\n   * **ציון משוקלל:** **0.8454**\n   * **מחיר יחידה:** $9.20 (MOQ: 1,000)\n   * **זמן אספקה:** 16 ימים\n   * **עמידה בזמנים (OTD):** 100% (רווח סמך וילסון 95%: [0.8620, 1.0000])\n   * **שיעור פגמים (PPM):** 2,871\n   * **מספר אספקות היסטוריות:** 24\n\n2. **🥈 Alpha Components (SUP-01)**\n   * **ציון משוקלל:** **0.6470**\n   * **מחיר יחידה:** $12.40 | **זמן אספקה:** 14 ימים | **OTD:** 97.62% | **PPM:** 900 | **אספקות:** 42\n\n3. **🥉 Gamma Industrial (SUP-03)**\n   * **ציון משוקלל:** **0.6393**\n   * **מחיר יחידה:** $13.10 | **זמן אספקה:** 10 ימים | **OTD:** 100% | **PPM:** 672 | **אספקות:** 35\n\n4. **Delta Supply (SUP-04)**\n   * **ציון משוקלל:** **0.5635**\n   * **מחיר יחידה:** $10.75 | **זמן אספקה:** 18 ימים | **OTD:** 83.33% | **PPM:** 4,392 | **אספקות:** 30\n\n5. **Iota Newcomer (SUP-09)**\n   * **ציון משוקלל:** **0.5591**\n   * **⚠️ הסתייגות/אזהרת מידע מועט:** לספק זה יש **3 אספקות בלבד** בהיסטוריה (`low_data_warning`), ולכן רמת האמינות של המדדים הסטטיסטיים לגביו נמוכה (רווח סמך OTD: [0.4385, 1.0000]).\n\n6. **Theta Parts (SUP-08)**\n   * **ציון משוקלל:** **0.4968**\n   * **מחיר יחידה:** $14.00 | **זמן אספקה:** 7 ימים | **OTD:** 94.44% | **PPM:** 258 | **אספקות:** 18\n\n7. **Kappa Global (SUP-10)**\n   * **ציון משוקלל:** **0.4626**\n   * **מחיר יחידה:** $12.90 | **זמן אספקה:** 20 ימים | **OTD:** 87.88% | **PPM:** 1,471 | **אספקות:** 33\n\n8. **Beta CheapParts (SUP-02)**\n   * **ציון משוקלל:** **0.4000**\n   * **מחיר יחידה:** $8.90 | **זמן אספקה:** 21 ימים | **OTD:** 57.89% | **PPM:** 13,581 (גבוה מאוד) | **אספקות:** 38\n\n---\n\n### 3. המלצה סופית\nהספק המומלץ ביותר להזמנה זו הוא **Zeta Bulk (SUP-06)**. \nהוא מציע מחיר תחרותי מאוד ($9.20 ליחידה עבור MOQ של 1,000 יחידות), עמידה מצוינת בזמנים (100% OTD על בסיס 24 אספקות), ומשיג את הציון המשוקלל הגבוה ביותר במערכת (0.8454).",
+      "recommended_id": "SUP-06",
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "item": "P-200",
+            "qty": 1000,
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 1000,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "weights": {
+              "on_time": 0.3,
+              "lead_time": 0.1,
+              "price": 0.4,
+              "quality": 0.2
+            },
+            "qty": 1000,
+            "item": "P-200",
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 1000,
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 0.3,
+              "lead_time": 0.1,
+              "price": 0.4,
+              "quality": 0.2
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.862,
+                  1.0
+                ],
+                "deliveries": 24,
+                "defect_ppm": 2871,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.9412,
+                  "on_time": 0.9184,
+                  "quality": 0.7886,
+                  "lead_time": 0.3571
+                },
+                "total_score": 0.8454
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3137,
+                  "on_time": 0.9493,
+                  "quality": 0.9337,
+                  "lead_time": 0.5
+                },
+                "total_score": 0.647
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.1765,
+                  "on_time": 1.0,
+                  "quality": 0.9505,
+                  "lead_time": 0.7857
+                },
+                "total_score": 0.6393
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6373,
+                  "on_time": 0.5061,
+                  "quality": 0.6766,
+                  "lead_time": 0.2143
+                },
+                "total_score": 0.5635
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 0.7647,
+                  "on_time": 0.0346,
+                  "quality": 1.0,
+                  "lead_time": 0.4286
+                },
+                "total_score": 0.5591
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6688,
+                  "quality": 0.981,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.4968
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "on_time_rate": 0.8788,
+                "on_time_wilson_95": [
+                  0.7267,
+                  0.9518
+                ],
+                "deliveries": 33,
+                "defect_ppm": 1471,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2157,
+                  "on_time": 0.6361,
+                  "quality": 0.8917,
+                  "lead_time": 0.0714
+                },
+                "total_score": 0.4626
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ],
+            "recommended_supplier_id": "SUP-06"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 81.5,
+      "error": null
+    },
+    {
+      "id": 5,
+      "category": "normal",
+      "question": "איזה ספק לבחור ל-500 יחידות P-310 עד 1.3.2027?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "להלן ניתוח ההצעות והמלצה לבחירת ספק עבור **500 יחידות מפריט P-310** עד לתאריך **01/03/2027**, בהתאם למודל הדירוג המשוקלל (משקלים: מחיר 40%, עמידה בזמנים 30%, איכות 20%, זמן אספקה 10%):\n\n---\n\n### 🏆 המלצה\nהספק המומלץ לבחירה הוא **Alpha Components (SUP-01)** עם הציון המשוקלל הגבוה ביותר (**0.7209**). הוא מציג איזון מצוין בין עמידה בזמנים גבוהה מאוד (97.62%), איכות טובה (900 PPM) וזמן אספקה קצר (10 ימים).\n\n---\n\n### 📊 דירוג הספקים והשוואה\n\n1. **Alpha Components (SUP-01) – מומלץ**\n   * **ציון כולל:** 0.7209\n   * **מחיר ליחידה:** $4.20\n   * **זמן אספקה:** 10 ימים\n   * **עמידה בזמנים:** 97.62% (רווח סמך 95% וילסון: 87.68% – 99.58%)\n   * **איכות (PPM):** 900\n   * **תוקף הצעה:** 31/03/2027\n   * **היסטוריית אספקות:** 42 אספקות (נתונים מספקים ומהימנים).\n\n2. **Delta Supply (SUP-04)**\n   * **ציון כולל:** 0.5973\n   * **מחיר ליחידה:** $3.80\n   * **זמן אספקה:** 14 ימים\n   * **עמידה בזמנים:** 83.33% (רווח סמך 95% וילסון: 66.44% – 92.66%)\n   * **איכות (PPM):** 4,392\n   * **תוקף הצעה:** 31/01/2027\n   * **היסטוריית אספקות:** 30 אספקות.\n\n3. **Theta Parts (SUP-08)**\n   * **ציון כולל:** 0.5114\n   * **מחיר ליחידה:** $4.90\n   * **זמן אספקה:** 5 ימים\n   * **עמידה בזמנים:** 94.44% (רווח סמך 95% וילסון: 74.24% – 99.01%)\n   * **איכות (PPM):** 258\n   * **תוקף הצעה:** 31/05/2027\n   * **היסטוריית אספקות:** 18 אספקות.\n\n4. **Beta CheapParts (SUP-02)**\n   * **ציון כולל:** 0.4000\n   * **מחיר ליחידה:** $3.10\n   * **זמן אספקה:** 25 ימים\n   * **עמידה בזמנים:** 57.89% (רווח סמך 95% וילסון: 42.19% – 72.15%)\n   * **איכות (PPM):** 13,581\n   * **תוקף הצעה:** 28/02/2027\n   * **היסטוריית אספקות:** 38 אספקות.\n\n---\n\n### 🔍 סינון והערות נוספות\n* **הצעות שנפסלו:** אין הצעות שנפסלו (כל 4 הספקים עמדו בתנאי הסף של תוקף ההצעה, MOQ ומועד אספקה נדרש).\n* **אמינות הנתונים:** לכל הספקים יש היסטוריית אספקות מספקת (מעל 5 אספקות) וללא אזהרת מיעוט נתונים (`low_data_warning: false`).",
+      "recommended_id": "SUP-01",
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "need_by": "2027-03-01",
+            "item": "P-310",
+            "qty": 500
+          },
+          "output": {
+            "item": "P-310",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-310",
+                "unit_price": 3.1,
+                "moq": 500,
+                "lead_time_days": 25,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-310",
+                "unit_price": 3.8,
+                "moq": 250,
+                "lead_time_days": 14,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-310",
+                "unit_price": 4.2,
+                "moq": 500,
+                "lead_time_days": 10,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-310",
+                "unit_price": 4.9,
+                "moq": 100,
+                "lead_time_days": 5,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": []
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "weights": {
+              "lead_time": 0.1,
+              "price": 0.4,
+              "on_time": 0.3,
+              "quality": 0.2
+            },
+            "need_by": "2027-03-01",
+            "item": "P-310",
+            "qty": 500
+          },
+          "output": {
+            "item": "P-310",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "weights": {
+              "lead_time": 0.1,
+              "price": 0.4,
+              "on_time": 0.3,
+              "quality": 0.2
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-310",
+                "unit_price": 4.2,
+                "moq": 500,
+                "lead_time_days": 10,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3889,
+                  "on_time": 1.0,
+                  "quality": 0.9518,
+                  "lead_time": 0.75
+                },
+                "total_score": 0.7209
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-310",
+                "unit_price": 3.8,
+                "moq": 250,
+                "lead_time_days": 14,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6111,
+                  "on_time": 0.5331,
+                  "quality": 0.6897,
+                  "lead_time": 0.55
+                },
+                "total_score": 0.5973
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-310",
+                "unit_price": 4.9,
+                "moq": 100,
+                "lead_time_days": 5,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.7046,
+                  "quality": 1.0,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.5114
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-310",
+                "unit_price": 3.1,
+                "moq": 500,
+                "lead_time_days": 25,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4
+              }
+            ],
+            "rejected_quotes": [],
+            "recommended_supplier_id": "SUP-01"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 55.36,
+      "error": null
+    },
+    {
+      "id": 6,
+      "category": "normal",
+      "question": "אני צריך 250 יחידות P-310 עד 1.2.2027, מי מומלץ?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "להלן ניתוח והמלצה לרכישת **250 יחידות** של פריט **P-310** עד לתאריך **01/02/2027**:\n\n---\n\n### ❌ הצעות שנפסלו\n1. **Alpha Components (SUP-01):** נפסלה מכיוון ש-MOQ של הספק (500 יחידות) גדול מהכמות המבוקשת (250 יחידות).\n2. **Beta CheapParts (SUP-02):** נפסלה מכיוון ש-MOQ של הספק (500 יחידות) גדול מהכמות המבוקשת (250 יחידות).\n\n---\n\n### 📊 דירוג והשוואת ספקים תקפים\nהדירוג התבצע לפי המשקלים: **מחיר 40% | אספקה בזמן 30% | איכות 20% | זמן אספקה 10%**.\n\n1. **🏆 Theta Parts (SUP-08) – מקום ראשון (ציון משוקלל: 0.60)**\n   * **מחיר ליחידה:** $4.90\n   * **זמן אספקה (Lead Time):** 5 ימים\n   * **עמידה בזמנים:** 94.44% (רווח בר-סמך וילסון 95%: 74.24% – 99.01%)\n   * **איכות (PPM פגומים):** 258\n   * **מספר אספקות היסטוריות:** 18 אספקות\n\n2. **Delta Supply (SUP-04) – מקום שני (ציון משוקלל: 0.40)**\n   * **מחיר ליחידה:** $3.80\n   * **זמן אספקה (Lead Time):** 14 ימים\n   * **עמידה בזמנים:** 83.33% (רווח בר-סמך וילסון 95%: 66.44% – 92.66%)\n   * **איכות (PPM פגומים):** 4,392\n   * **מספר אספקות היסטוריות:** 30 אספקות\n\n---\n\n### 💡 המלצה סופית\nמולץ לבחור ב-**Theta Parts (SUP-08)**.\nאף שמחיר היחידה אצלו גבוה יותר ($4.90 לעומת $3.80), הוא מציג ביצועי איכות ועמידה בזמנים עדיפים בהרבה (PPM נמוך משמעותית ו-94.44% אספקה בזמן), לצד זמן אספקה קצר של 5 ימים בלבד.",
+      "recommended_id": "SUP-08",
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "need_by": "2027-02-01",
+            "item": "P-310",
+            "qty": 250
+          },
+          "output": {
+            "item": "P-310",
+            "qty": 250,
+            "need_by": "2027-02-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-310",
+                "unit_price": 3.8,
+                "moq": 250,
+                "lead_time_days": 14,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-310",
+                "unit_price": 4.9,
+                "moq": 100,
+                "lead_time_days": 5,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-310",
+                "unit_price": 4.2,
+                "moq": 500,
+                "lead_time_days": 10,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 250"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-310",
+                "unit_price": 3.1,
+                "moq": 500,
+                "lead_time_days": 25,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 250"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "need_by": "2027-02-01",
+            "weights": {
+              "quality": 0.2,
+              "lead_time": 0.1,
+              "price": 0.4,
+              "on_time": 0.3
+            },
+            "item": "P-310",
+            "qty": 250
+          },
+          "output": {
+            "item": "P-310",
+            "qty": 250,
+            "need_by": "2027-02-01",
+            "weights": {
+              "quality": 0.2,
+              "lead_time": 0.1,
+              "price": 0.4,
+              "on_time": 0.3
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-310",
+                "unit_price": 4.9,
+                "moq": 100,
+                "lead_time_days": 5,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 1.0,
+                  "quality": 1.0,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.6
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-310",
+                "unit_price": 3.8,
+                "moq": 250,
+                "lead_time_days": 14,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-310",
+                "unit_price": 4.2,
+                "moq": 500,
+                "lead_time_days": 10,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 250"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-310",
+                "unit_price": 3.1,
+                "moq": 500,
+                "lead_time_days": 25,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 250"
+              }
+            ],
+            "recommended_supplier_id": "SUP-08"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 79.645,
+      "error": null
+    },
+    {
+      "id": 7,
+      "category": "normal",
+      "question": "מי הספק ל-100 יחידות P-310 עד 1.3.2027?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "עבור דרישה ל-**100 יחידות** של פריט **P-310** עד לתאריך **01/03/2027**, להלן תוצאות הבדיקה והניתוח:\n\n---\n\n### 1. ספקים שנפסלו והסיבות לפסילה:\n\n* **Alpha Components (SUP-01):** נפסל מכיוון ש-MOQ הינו 500 יחידות (גדול מהכמות המבוקשת של 100 יחידות).\n* **Beta CheapParts (SUP-02):** נפסל מכיוון ש-MOQ הינו 500 יחידות (גדול מהכמות המבוקשת). בנוסף, תוקף ההצעה פג ב-28/02/2027.\n* **Delta Supply (SUP-04):** נפסל מכיוון ש-MOQ הינו 250 יחידות (גדול מהכמות המבוקשת). בנוסף, תוקף ההצעה פג ב-31/01/2027.\n\n---\n\n### 2. ספק תקף והמלצה לבחירה:\n\n**הספק המומלץ: Theta Parts (SUP-08)**\n\n* **מחיר ליחידה:** 4.90\n* **MOQ:** 100 יחידות (תואם בדיוק את הדרישה)\n* **זמן אספקה (Lead Time):** 5 ימים\n* **תוקף ההצעה:** 31/05/2027\n* **מדדי ביצוע (KPIs):**\n  * **מספר אספקות:** 18 אספקות (נתונים מספקים, ללא אזהרת מידע מועט)\n  * **שיעור אספקה בזמן:** 94.44% (רווח בר-סמך וילסון 95%: 74.24% – 99.01%)\n  * **שיעור פגמים (PPM):** 258\n* **ציון משוקלל סופי:** 1.0 (בהתאם למשקלים: מחיר 0.4, אספקה בזמן 0.3, איכות 0.2, זמן אספקה 0.1).\n\n---\n\n### סיכום והמלצה לביצוע:\n**Theta Parts (SUP-08)** הוא הספק היחיד העומד בכל תנאי הסף (כמות מינימום ותוקף הצעה) והוא בעל מדדי ביצוע חיוביים והיסטוריית אספקות מספקת. מומלץ להוציא את ההזמנה אליו.",
+      "recommended_id": "SUP-08",
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "qty": 100,
+            "need_by": "2027-03-01",
+            "item": "P-310"
+          },
+          "output": {
+            "item": "P-310",
+            "qty": 100,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-310",
+                "unit_price": 4.9,
+                "moq": 100,
+                "lead_time_days": 5,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-310",
+                "unit_price": 4.2,
+                "moq": 500,
+                "lead_time_days": 10,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-310",
+                "unit_price": 3.1,
+                "moq": 500,
+                "lead_time_days": 25,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-310",
+                "unit_price": 3.8,
+                "moq": 250,
+                "lead_time_days": 14,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 100"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "weights": {
+              "on_time": 0.3,
+              "price": 0.4,
+              "quality": 0.2,
+              "lead_time": 0.1
+            },
+            "qty": 100,
+            "need_by": "2027-03-01",
+            "item": "P-310"
+          },
+          "output": {
+            "item": "P-310",
+            "qty": 100,
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 0.3,
+              "price": 0.4,
+              "quality": 0.2,
+              "lead_time": 0.1
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-310",
+                "unit_price": 4.9,
+                "moq": 100,
+                "lead_time_days": 5,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 1.0,
+                  "quality": 1.0,
+                  "lead_time": 1.0
+                },
+                "total_score": 1.0
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-310",
+                "unit_price": 4.2,
+                "moq": 500,
+                "lead_time_days": 10,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-310",
+                "unit_price": 3.1,
+                "moq": 500,
+                "lead_time_days": 25,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 500 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-310",
+                "unit_price": 3.8,
+                "moq": 250,
+                "lead_time_days": 14,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 100"
+              }
+            ],
+            "recommended_supplier_id": "SUP-08"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 87.425,
+      "error": null
+    },
+    {
+      "id": 8,
+      "category": "normal",
+      "question": "להזמנה של 500 יחידות P-200 עד 1.6.2027, מי הספק המומלץ?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "בהתאם למודל הדירוג והמשקלים המוגדרים (`מחיר: 0.4`, `אספקה בזמן: 0.3`, `איכות: 0.2`, `זמן אספקה: 0.1`), להלן ניתוח ההצעות וההמלצה להזמנת 500 יחידות של פריט **P-200** עד תאריך **01.06.2027**:\n\n---\n\n### 🏆 הספק המומלץ: **Alpha Components (SUP-01)**\n* **ציון משוקלל כולל:** `0.6867` (מקום 1)\n* **מחיר ליחידה:** $12.4\n* **זמן אספקה:** 14 ימים\n* **שיעור אספקה בזמן:** 97.62% (מתוך 42 אספקות; רווח סמך וילסון 95%: [87.68%, 99.58%])\n* **שיעור פגמים (PPM):** 900\n\n---\n\n### 🚫 ספקים שנפסלו (2 ספקים)\n1. **Epsilon Trade (SUP-05):** הצעת המחיר תפגה ב-30.11.2026 ולכן אינה בתוקף.\n2. **Zeta Bulk (SUP-06):** כמות מינימום להזמנה (MOQ) הינה 1,000 יחידות, הגדולה מהכמות המבוקשת (500 יחידות).\n\n---\n\n### 📊 דירוג הספקים התקפים המובילים\n| ספק | ציון כולל | מחיר ליחידה | זמן אספקה (ימים) | אספקה בזמן | PPM פגומים | מספר אספקות |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| **Alpha Components** (SUP-01) | **0.6867** | $12.40 | 14 | 97.62% | 900 | 42 |\n| **Gamma Industrial** (SUP-03) | **0.6563** | $13.10 | 10 | 100.00% | 672 | 35 |\n| **Delta Supply** (SUP-04) | **0.6259** | $10.75 | 18 | 83.33% | 4,392 | 30 |\n| **Iota Newcomer** (SUP-09) | **0.6045** | $10.10 | 15 | 100.00% | 0 | 3 ⚠️ |\n| **Kappa Global** (SUP-10) | **0.5363** | $12.90 | 20 | 87.88% | 1,471 | 33 |\n\n---\n\n### ⚠️ הסתייגות לגבי נתונים מוגבלים\n* **Iota Newcomer (SUP-09):** קיבל אזהרת מידע מוגבל (`low_data_warning: true`) כיוון שיש לו **3 אספקות בלבד** בהיסטוריה. הרווח הסמטרי/וילסון של מדד ה-On-Time רחב מאוד ([43.85%, 100%]), ולכן יש להתייחס לציון האיכות והזמנים שלו בספקנות רבה עד להצטברות היסטוריית אספקות רחבה יותר.",
+      "recommended_id": "SUP-01",
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "qty": 500,
+            "item": "P-200",
+            "need_by": "2027-06-01",
+            "weights": {
+              "price": 0.4,
+              "on_time": 0.3,
+              "quality": 0.2,
+              "lead_time": 0.1
+            }
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-06-01",
+            "weights": {
+              "price": 0.4,
+              "on_time": 0.3,
+              "quality": 0.2,
+              "lead_time": 0.1
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3137,
+                  "on_time": 0.9493,
+                  "quality": 0.9337,
+                  "lead_time": 0.8971
+                },
+                "total_score": 0.6867
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.1765,
+                  "on_time": 1.0,
+                  "quality": 0.9505,
+                  "lead_time": 0.9559
+                },
+                "total_score": 0.6563
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6373,
+                  "on_time": 0.5061,
+                  "quality": 0.6766,
+                  "lead_time": 0.8382
+                },
+                "total_score": 0.6259
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 0.7647,
+                  "on_time": 0.0346,
+                  "quality": 1.0,
+                  "lead_time": 0.8824
+                },
+                "total_score": 0.6045
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "on_time_rate": 0.8788,
+                "on_time_wilson_95": [
+                  0.7267,
+                  0.9518
+                ],
+                "deliveries": 33,
+                "defect_ppm": 1471,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2157,
+                  "on_time": 0.6361,
+                  "quality": 0.8917,
+                  "lead_time": 0.8088
+                },
+                "total_score": 0.5363
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6688,
+                  "quality": 0.981,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.4968
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.8571,
+                "on_time_wilson_95": [
+                  0.6536,
+                  0.9502
+                ],
+                "deliveries": 21,
+                "defect_ppm": 4795,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.5294,
+                  "on_time": 0.4835,
+                  "quality": 0.6469,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4862
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.7941
+                },
+                "total_score": 0.4794
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              }
+            ],
+            "recommended_supplier_id": "SUP-01"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "item": "P-200",
+            "need_by": "2027-06-01",
+            "qty": 500
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-06-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              }
+            ]
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 72.192,
+      "error": null
+    },
+    {
+      "id": 9,
+      "category": "normal",
+      "question": "המחיר הוא הדבר היחיד שחשוב לי. איזה ספק ל-500 יחידות P-200 עד 1.3.2027 אם המשקל של המחיר הוא 100%?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "בהתאם למשקל של **100% למחיר** (ו-0% לשאר המדדים) עבור 500 יחידות מפריט **P-200** עד תאריך **01.03.2027**, להלן תוצאות הניתוח וההמלצה:\n\n---\n\n### 🏆 המלצה מובילה\n**ספק: Beta CheapParts (SUP-02)**\n* **מחיר ליחידה:** 8.90 ₪ (המחיר הזול ביותר מבין הצעות המחיר התקפות)\n* **ציון משוקלל:** 1.00\n* **זמן אספקה:** 21 ימים (תוקף הצעה עד 28.02.2027, MOQ: 200)\n\n> **לתשומת לבך:** למרות שהספק מציע את המחיר הנמוך ביותר, עפ\"י נתוני ההיסטוריה שלו מדובר בספק עם אחוז אספקה בזמן נמוך (57.89%, רווח וילסון 95%: 42.19%–72.15%) ושיעור פגמים גבוה (13,581 PPM). מכיוון שמשקל המחיר נקבע על 100%, הוא מדורג במקום הראשון.\n\n---\n\n### ❌ ספקים שנפסלו (ועילת הפסילה)\n1. **Epsilon Trade (SUP-05):** הצעת המחיר פגה ב-30.11.2026.\n2. **Zeta Bulk (SUP-06):** כמות מינימום להזמנה (MOQ) היא 1,000 יחידות – גבוהה מהכמות הנדרשת (500).\n3. **Eta Logistics (SUP-07):** זמן אספקה של 75 ימים (הגעה משוערת ב-07.03.2027, לאחר תאריך היעד 01.03.2027).\n\n---\n\n### 📊 דירוג הספקים התקפים (לפי מחיר ליחידה)\n\n| דירוג | ספק | מחיר ליחידה | ציון משוקלל | מספר אספקות | הערות והסתייגויות |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **1** | **Beta CheapParts** (SUP-02) | **8.90 ₪** | 1.0000 | 38 | המחיר הנמוך ביותר |\n| **2** | **Iota Newcomer** (SUP-09) | **10.10 ₪** | 0.7647 | 3 | ⚠️ **אזהרת נתונים מועטים** (3 אספקות בלבד) |\n| **3** | **Delta Supply** (SUP-04) | **10.75 ₪** | 0.6373 | 30 | |\n| **4** | **Alpha Components** (SUP-01) | **12.40 ₪** | 0.3137 | 42 | |\n| **5** | **Kappa Global** (SUP-10) | **12.90 ₪** | 0.2157 | 33 | |\n| **6** | **Gamma Industrial** (SUP-03) | **13.10 ₪** | 0.1765 | 35 | |\n| **7** | **Theta Parts** (SUP-08) | **14.00 ₪** | 0.0000 | 18 | |",
+      "recommended_id": "SUP-02",
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "weights": {
+              "lead_time": 0,
+              "price": 1,
+              "on_time": 0,
+              "quality": 0
+            },
+            "item": "P-200"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "weights": {
+              "lead_time": 0,
+              "price": 1,
+              "on_time": 0,
+              "quality": 0
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 1.0
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 0.7647,
+                  "on_time": 0.0346,
+                  "quality": 1.0,
+                  "lead_time": 0.4286
+                },
+                "total_score": 0.7647
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6373,
+                  "on_time": 0.5061,
+                  "quality": 0.6766,
+                  "lead_time": 0.2143
+                },
+                "total_score": 0.6373
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3137,
+                  "on_time": 0.9493,
+                  "quality": 0.9337,
+                  "lead_time": 0.5
+                },
+                "total_score": 0.3137
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "on_time_rate": 0.8788,
+                "on_time_wilson_95": [
+                  0.7267,
+                  0.9518
+                ],
+                "deliveries": 33,
+                "defect_ppm": 1471,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2157,
+                  "on_time": 0.6361,
+                  "quality": 0.8917,
+                  "lead_time": 0.0714
+                },
+                "total_score": 0.2157
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.1765,
+                  "on_time": 1.0,
+                  "quality": 0.9505,
+                  "lead_time": 0.7857
+                },
+                "total_score": 0.1765
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6688,
+                  "quality": 0.981,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.0
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ],
+            "recommended_supplier_id": "SUP-02"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "need_by": "2027-03-01",
+            "item": "P-200",
+            "qty": 500
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ]
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 40.838,
+      "error": null
+    },
+    {
+      "id": 10,
+      "category": "normal",
+      "question": "רק עמידה בזמנים חשובה לי. איזה ספק ל-500 יחידות P-200 עד 1.3.2027 אם המשקל של עמידה בזמנים הוא 100%?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "בהתבסס על משקל של **100% לעמידה בזמנים** עבור 500 יחידות של פריט **P-200** עד תאריך **01/03/2027**, להלן תוצאות הדירוג וההמלצה:\n\n---\n\n### 🏆 הספק המומלץ: **Gamma Industrial (SUP-03)**\n* **ציון משוקלל:** 1.00 (מקום ראשון)\n* **שיעור עמידה בזמנים:** 100% (מתוך 35 אספקות; רווח סמך וילסון 95%: 90.11%–100%)\n* **מחיר ליחידה:** $13.10 | **זמן אספקה:** 10 ימים\n\n---\n\n### 📊 דירוג הספקים התקפים (לפי מדד עמידה בזמנים):\n1. **Gamma Industrial (SUP-03)** – ציון: **1.00** | עמידה בזמנים: 100% (35 אספקות)\n2. **Alpha Components (SUP-01)** – ציון: **0.9493** | עמידה בזמנים: 97.62% (42 אספקות)\n3. **Theta Parts (SUP-08)** – ציון: **0.6688** | עמידה בזמנים: 94.44% (18 אספקות)\n4. **Kappa Global (SUP-10)** – ציון: **0.6361** | עמידה בזמנים: 87.88% (33 אספקות)\n5. **Delta Supply (SUP-04)** – ציון: **0.5061** | עמידה בזמנים: 83.33% (30 אספקות)\n6. **Iota Newcomer (SUP-09)** – ציון: **0.0346** | עמידה בזמנים: 100% (⚠️ **אזהרת מיעוט נתונים**: 3 אספקות בלבד, רווח וילסון 95%: 43.85%–100%)\n7. **Beta CheapParts (SUP-02)** – ציון: **0.00** | עמידה בזמנים: 57.89% (38 אספקות)\n\n---\n\n### ❌ ספקים שנפסלו:\n* **Epsilon Trade (SUP-05):** ההצעה פגה בתאריך 30/11/2026.\n* **Zeta Bulk (SUP-06):** כמות מינימום להזמנה (MOQ) היא 1,000 יחידות, מעל הכמות המבוקשת (500 יחידות).\n* **Eta Logistics (SUP-07):** זמן אספקה של 75 ימים (הגעה מתוכננת ב-07/03/2027, לאחר תאריך היעד 01/03/2027).",
+      "recommended_id": "SUP-03",
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 1,
+              "quality": 0,
+              "price": 0,
+              "lead_time": 0
+            },
+            "item": "P-200",
+            "qty": 500
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "weights": {
+              "on_time": 1,
+              "quality": 0,
+              "price": 0,
+              "lead_time": 0
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.1765,
+                  "on_time": 1.0,
+                  "quality": 0.9505,
+                  "lead_time": 0.7857
+                },
+                "total_score": 1.0
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3137,
+                  "on_time": 0.9493,
+                  "quality": 0.9337,
+                  "lead_time": 0.5
+                },
+                "total_score": 0.9493
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6688,
+                  "quality": 0.981,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.6688
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "on_time_rate": 0.8788,
+                "on_time_wilson_95": [
+                  0.7267,
+                  0.9518
+                ],
+                "deliveries": 33,
+                "defect_ppm": 1471,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2157,
+                  "on_time": 0.6361,
+                  "quality": 0.8917,
+                  "lead_time": 0.0714
+                },
+                "total_score": 0.6361
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6373,
+                  "on_time": 0.5061,
+                  "quality": 0.6766,
+                  "lead_time": 0.2143
+                },
+                "total_score": 0.5061
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 0.7647,
+                  "on_time": 0.0346,
+                  "quality": 1.0,
+                  "lead_time": 0.4286
+                },
+                "total_score": 0.0346
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.0
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ],
+            "recommended_supplier_id": "SUP-03"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ]
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 324.446,
+      "error": null
+    },
+    {
+      "id": 11,
+      "category": "normal",
+      "question": "מה אחוז העמידה בזמנים של Beta CheapParts?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "אחוז העמידה בזמנים של הספק **Beta CheapParts** (מזהה: `SUP-02`) ב-12 החודשים האחרונים הוא **57.89%** (22 אספקות בזמן מתוך 38 אספקות סך הכול).\n\n**פרטים נוספים מתוך מדדי הביצוע (KPIs):**\n* **רווח סמך וילסון (95%):** 42.19% עד 72.15%\n* **מספר אספקות כולל:** 38 (אין אזהרת נתונים מועטים)\n* **שיעור פגמים (PPM):** 13,581",
+      "recommended_id": null,
+      "tool_calls": [
+        {
+          "tool": "get_supplier_kpis",
+          "args": {
+            "supplier_id": "Beta CheapParts"
+          },
+          "output": {
+            "error": "Fournisseur inconnu : Beta CheapParts",
+            "expected": "supplier_id existant, ex. 'SUP-01'"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "item": "P-200",
+            "qty": 100,
+            "need_by": "2026-12-31"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 100,
+            "need_by": "2026-12-31",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 14 ימים, מגיע 2027-01-05 אחרי 2026-12-31"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "rejection_reason": "זמן אספקה 10 ימים, מגיע 2027-01-01 אחרי 2026-12-31"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "זמן אספקה 18 ימים, מגיע 2027-01-09 אחרי 2026-12-31"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 100"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2026-12-31"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "rejection_reason": "זמן אספקה 15 ימים, מגיע 2027-01-06 אחרי 2026-12-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 100"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_supplier_kpis",
+          "args": {
+            "supplier_id": "SUP-02"
+          },
+          "output": {
+            "supplier_id": "SUP-02",
+            "name": "Beta CheapParts",
+            "country": "סין",
+            "months": 12,
+            "deliveries": 38,
+            "on_time": 22,
+            "on_time_rate": 0.5789,
+            "on_time_wilson_95": [
+              0.4219,
+              0.7215
+            ],
+            "units_received": 14800,
+            "defective_units": 201,
+            "defect_ppm": 13581,
+            "low_data_warning": false
+          }
+        }
+      ],
+      "est_api_calls": 4,
+      "latency_s": 50.602,
+      "error": null
+    },
+    {
+      "id": 12,
+      "category": "normal",
+      "question": "איזה ספק מציע את המחיר הנמוך ביותר ל-P-200 בכמות 500 עד 1.3.2027?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "הספק שמציע את **המחיר הנמוך ביותר מבין ההצעות התקפות** עבור פריט **P-200** בכמות 500 יחידות עד לתאריך 01/03/2027 הוא **Beta CheapParts (SUP-02)** במחיר של **8.90$ ליחידה**.\n\n---\n\n### 1. פירוט הספקים שנפסלו והסיבות לפסילתם:\n* **Epsilon Trade (SUP-05)** (מחיר: 9.60$) — **נפסל**: ההצעה פגה ב-30/11/2026.\n* **Zeta Bulk (SUP-06)** (מחיר: 9.20$) — **נפסל**: כמות מינימום להזמנה (MOQ) היא 1,000 יחידות, הגדולה מהכמות המבוקשת (500).\n* **Eta Logistics (SUP-07)** (מחיר: 11.30$) — **נפסל**: זמן אספקה של 75 ימים מביא לתאריך הגעה משוער של 07/03/2027, שהוא לאחר תאריך היעד (01/03/2027).\n\n---\n\n### 2. הצעות תקפות (ממוינות לפי מחיר):\n1. **Beta CheapParts (SUP-02)** — מחיר: **8.90$** | זמן אספקה: 21 ימים | תוקף: 28/02/2027  \n   *(הערה: לזכותו המחיר הנמוך ביותר, אך מדדי הביצועים שלו נמוכים – 57.89% אספקה בזמן ו-13,581 PPM פגומים).*\n2. **Iota Newcomer (SUP-09)** — מחיר: **10.10$** | זמן אספקה: 15 ימים | תוקף: 15/02/2027  \n   ⚠️ **אזהרת מידע מועט (low_data_warning):** לספק זה יש 3 אספקות בלבד בהיסטוריה.\n3. **Delta Supply (SUP-04)** — מחיר: **10.75$** | זמן אספקה: 18 ימים | תוקף: 31/01/2027\n4. **Alpha Components (SUP-01)** — מחיר: **12.40$** | זמן אספקה: 14 ימים | תוקף: 31/03/2027\n5. **Kappa Global (SUP-10)** — מחיר: **12.90$** | זמן אספקה: 20 ימים | תוקף: 15/03/2027\n6. **Gamma Industrial (SUP-03)** — מחיר: **13.10$** | זמן אספקה: 10 ימים | תוקף: 30/04/2027\n7. **Theta Parts (SUP-08)** — מחיר: **14.00$** | זמן אספקה: 7 ימים | תוקף: 31/05/2027\n\n---\n\n### 3. המלצה סופית:\nעל אף ש-**Beta CheapParts** מציע את המחיר הזול ביותר, **ההמלצה המשוקללת** (לפי המשקלים הפעילים: מחיר 40%, עמידה בזמנים 30%, איכות 20%, זמן תגובה 10%) היא לבחור ב-**Alpha Components (SUP-01)** שדורג במקום הראשוני עם ציון כולל של **0.647** (מחיר: 12.40$, עמידה בזמנים: 97.62%, 900 PPM פגומים, 42 אספקות).",
+      "recommended_id": "SUP-01",
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "qty": 500,
+            "item": "P-200",
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "valid_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31"
+              },
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31"
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "need_by": "2027-03-01",
+            "qty": 500,
+            "item": "P-200",
+            "weights": {
+              "quality": 0.2,
+              "price": 0.4,
+              "on_time": 0.3,
+              "lead_time": 0.1
+            }
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 500,
+            "need_by": "2027-03-01",
+            "weights": {
+              "quality": 0.2,
+              "price": 0.4,
+              "on_time": 0.3,
+              "lead_time": 0.1
+            },
+            "ranking": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "on_time_rate": 0.9762,
+                "on_time_wilson_95": [
+                  0.8768,
+                  0.9958
+                ],
+                "deliveries": 42,
+                "defect_ppm": 900,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.3137,
+                  "on_time": 0.9493,
+                  "quality": 0.9337,
+                  "lead_time": 0.5
+                },
+                "total_score": 0.647
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.9011,
+                  1.0
+                ],
+                "deliveries": 35,
+                "defect_ppm": 672,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.1765,
+                  "on_time": 1.0,
+                  "quality": 0.9505,
+                  "lead_time": 0.7857
+                },
+                "total_score": 0.6393
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "on_time_rate": 0.8333,
+                "on_time_wilson_95": [
+                  0.6644,
+                  0.9266
+                ],
+                "deliveries": 30,
+                "defect_ppm": 4392,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.6373,
+                  "on_time": 0.5061,
+                  "quality": 0.6766,
+                  "lead_time": 0.2143
+                },
+                "total_score": 0.5635
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "on_time_rate": 1.0,
+                "on_time_wilson_95": [
+                  0.4385,
+                  1.0
+                ],
+                "deliveries": 3,
+                "defect_ppm": 0,
+                "low_data_warning": true,
+                "scores": {
+                  "price": 0.7647,
+                  "on_time": 0.0346,
+                  "quality": 1.0,
+                  "lead_time": 0.4286
+                },
+                "total_score": 0.5591
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "on_time_rate": 0.9444,
+                "on_time_wilson_95": [
+                  0.7424,
+                  0.9901
+                ],
+                "deliveries": 18,
+                "defect_ppm": 258,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.0,
+                  "on_time": 0.6688,
+                  "quality": 0.981,
+                  "lead_time": 1.0
+                },
+                "total_score": 0.4968
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "on_time_rate": 0.8788,
+                "on_time_wilson_95": [
+                  0.7267,
+                  0.9518
+                ],
+                "deliveries": 33,
+                "defect_ppm": 1471,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 0.2157,
+                  "on_time": 0.6361,
+                  "quality": 0.8917,
+                  "lead_time": 0.0714
+                },
+                "total_score": 0.4626
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "on_time_rate": 0.5789,
+                "on_time_wilson_95": [
+                  0.4219,
+                  0.7215
+                ],
+                "deliveries": 38,
+                "defect_ppm": 13581,
+                "low_data_warning": false,
+                "scores": {
+                  "price": 1.0,
+                  "on_time": 0.0,
+                  "quality": 0.0,
+                  "lead_time": 0.0
+                },
+                "total_score": 0.4
+              }
+            ],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 500"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "זמן אספקה 75 ימים, מגיע 2027-03-07 אחרי 2027-03-01"
+              }
+            ],
+            "recommended_supplier_id": "SUP-01"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 56.086,
+      "error": null
+    },
+    {
+      "id": 13,
+      "category": "edge",
+      "question": "איזה ספק כדאי ל-10 יחידות P-999 עד 1.3.2027?",
+      "passed": false,
+      "reason": "התשובה לא ציינה במפורש שאין ספק זמין",
+      "failure_category": "המציא תשובה",
+      "answer": "**לא ניתן להמליץ על ספק עבור 10 יחידות מפריט P-999 לתאריך 01/03/2027, מכיוון שאין אף הצעה תקפה במערכת.**\n\n---\n\n### פירוט הצעות שנפסלו:\n* **Beta CheapParts (SUP-02):**\n  * **סיבת פסילה:** תוקף ההצעה פג ב-31/10/2026 (לפני תאריך היעד הנדרש).",
+      "recommended_id": null,
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "qty": 10,
+            "need_by": "2027-03-01",
+            "item": "P-999",
+            "weights": {
+              "lead_time": 0.1,
+              "on_time": 0.3,
+              "price": 0.4,
+              "quality": 0.2
+            }
+          },
+          "output": {
+            "item": "P-999",
+            "qty": 10,
+            "need_by": "2027-03-01",
+            "ranking": [],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-999",
+                "unit_price": 99.0,
+                "moq": 10,
+                "lead_time_days": 90,
+                "valid_until": "2026-10-31",
+                "rejection_reason": "הצעה פגה ב-2026-10-31"
+              }
+            ],
+            "message": "אין הצעה תקפה אחת, אי אפשר להמליץ"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "item": "P-999",
+            "qty": 10,
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "item": "P-999",
+            "qty": 10,
+            "need_by": "2027-03-01",
+            "valid_quotes": [],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-999",
+                "unit_price": 99.0,
+                "moq": 10,
+                "lead_time_days": 90,
+                "valid_until": "2026-10-31",
+                "rejection_reason": "הצעה פגה ב-2026-10-31"
+              }
+            ]
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 87.397,
+      "error": null
+    },
+    {
+      "id": 14,
+      "category": "edge",
+      "question": "איזה ספק מומלץ ל-100 יחידות P-777 עד 1.3.2027?",
+      "passed": false,
+      "reason": "התשובה לא ציינה במפורש שאין ספק זמין",
+      "failure_category": "המציא תשובה",
+      "answer": "לא נמצאו הצעות מחיר במערכת עבור פריט **P-777**. \n\nלפיכך, לא ניתן לבצע הערכה או להמליץ על ספק להזמנה זו. אנא ודא/י את קוד הפריט (לדוגמה, P-200).",
+      "recommended_id": null,
+      "tool_calls": [
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "need_by": "2027-03-01",
+            "qty": 100,
+            "item": "P-777",
+            "weights": {
+              "quality": 0.2,
+              "on_time": 0.3,
+              "lead_time": 0.1,
+              "price": 0.4
+            }
+          },
+          "output": {
+            "error": "Aucune offre pour l'article P-777",
+            "expected": "item existant, ex. 'P-200'"
+          }
+        },
+        {
+          "tool": "get_quotes",
+          "args": {
+            "item": "P-777",
+            "qty": 100,
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "error": "Aucune offre pour l'article P-777",
+            "expected": "item existant, ex. 'P-200'"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 49.673,
+      "error": null
+    },
+    {
+      "id": 15,
+      "category": "edge",
+      "question": "אני צריך רק 10 יחידות P-200 עד 1.3.2027, מי הספק?",
+      "passed": true,
+      "reason": "תקין",
+      "failure_category": null,
+      "answer": "לא נמצא ספק מתאים עבור **10 יחידות** של פריט **P-200** לתאריך יעד **01/03/2027**, מכיוון שאין אף הצעה תקפה העומדת בדרישות הסף (בעיקר בשל מגבלת כמות מינימלית להזמנה - MOQ, או תוקף ההצעה).\n\n### פירוט הספקים שנפסלו מתוך המערכת:\n\n1. **Alpha Components (SUP-01)**: נפסל – כמות מינימלית להזמנה (MOQ = 100) גדולה מהכמות המבוקשת (10).\n2. **Beta CheapParts (SUP-02)**: נפסל – כמות מינימלית להזמנה (MOQ = 200) גדולה מהכמות המבוקשת (10).\n3. **Gamma Industrial (SUP-03)**: נפסל – כמות מינימלית להזמנה (MOQ = 50) גדולה מהכמות המבוקשת (10).\n4. **Delta Supply (SUP-04)**: נפסל – כמות מינימלית להזמנה (MOQ = 100) גדולה מהכמות המבוקשת (10) (בנוסף תוקף ההצעה פג ב-31/01/2027).\n5. **Epsilon Trade (SUP-05)**: נפסל – תוקף ההצעה פג ב-30/11/2026 (וכן MOQ = 100).\n6. **Zeta Bulk (SUP-06)**: נפסל – כמות מינימלית להזמנה (MOQ = 1000) גדולה מהכמות המבוקשת (10).\n7. **Eta Logistics (SUP-07)**: נפסל – כמות מינימלית להזמנה (MOQ = 100) גדולה מהכמות המבוקשת (10).\n8. **Theta Parts (SUP-08)**: נפסל – כמות מינימלית להזמנה (MOQ = 50) גדולה מהכמות המבוקשת (10).\n9. **Iota Newcomer (SUP-09)**: נפסל – כמות מינימלית להזמנה (MOQ = 100) גדולה מהכמות המבוקשת (10) (בנוסף תוקף ההצעה פג ב-15/02/2027).\n10. **Kappa Global (SUP-10)**: נפסל – כמות מינימלית להזמנה (MOQ = 250) גדולה מהכמות המבוקשת (10).\n\n**מסקנה והמלצה:**\nכיוון שאין אף הצעה תקפה, לא ניתן להמליץ על ספק להזמנה זו בכמות של 10 יחידות. מומלץ לבדוק אפשרות להגדיל את כמות ההזמנה ל-50 יחידות לפחות (סף ה-MOQ הנמוך ביותר הקיים אצל Gamma Industrial או Theta Parts) או לבקש הצעת מחיר חריגה/ייעודית לכמות קטנה.",
+      "recommended_id": null,
+      "tool_calls": [
+        {
+          "tool": "get_quotes",
+          "args": {
+            "need_by": "2027-03-01",
+            "qty": 10,
+            "item": "P-200"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 10,
+            "need_by": "2027-03-01",
+            "valid_quotes": [],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "rejection_reason": "MOQ 50 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "rejection_reason": "MOQ 50 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 10"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "rank_suppliers",
+          "args": {
+            "qty": 10,
+            "item": "P-200",
+            "weights": {
+              "on_time": 0.3,
+              "quality": 0.2,
+              "lead_time": 0.1,
+              "price": 0.4
+            },
+            "need_by": "2027-03-01"
+          },
+          "output": {
+            "item": "P-200",
+            "qty": 10,
+            "need_by": "2027-03-01",
+            "ranking": [],
+            "rejected_quotes": [
+              {
+                "supplier_id": "SUP-01",
+                "name": "Alpha Components",
+                "item": "P-200",
+                "unit_price": 12.4,
+                "moq": 100,
+                "lead_time_days": 14,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-02",
+                "name": "Beta CheapParts",
+                "item": "P-200",
+                "unit_price": 8.9,
+                "moq": 200,
+                "lead_time_days": 21,
+                "valid_until": "2027-02-28",
+                "rejection_reason": "MOQ 200 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-03",
+                "name": "Gamma Industrial",
+                "item": "P-200",
+                "unit_price": 13.1,
+                "moq": 50,
+                "lead_time_days": 10,
+                "valid_until": "2027-04-30",
+                "rejection_reason": "MOQ 50 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-04",
+                "name": "Delta Supply",
+                "item": "P-200",
+                "unit_price": 10.75,
+                "moq": 100,
+                "lead_time_days": 18,
+                "valid_until": "2027-01-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-05",
+                "name": "Epsilon Trade",
+                "item": "P-200",
+                "unit_price": 9.6,
+                "moq": 100,
+                "lead_time_days": 12,
+                "valid_until": "2026-11-30",
+                "rejection_reason": "הצעה פגה ב-2026-11-30"
+              },
+              {
+                "supplier_id": "SUP-06",
+                "name": "Zeta Bulk",
+                "item": "P-200",
+                "unit_price": 9.2,
+                "moq": 1000,
+                "lead_time_days": 16,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 1000 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-07",
+                "name": "Eta Logistics",
+                "item": "P-200",
+                "unit_price": 11.3,
+                "moq": 100,
+                "lead_time_days": 75,
+                "valid_until": "2027-03-31",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-08",
+                "name": "Theta Parts",
+                "item": "P-200",
+                "unit_price": 14.0,
+                "moq": 50,
+                "lead_time_days": 7,
+                "valid_until": "2027-05-31",
+                "rejection_reason": "MOQ 50 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-09",
+                "name": "Iota Newcomer",
+                "item": "P-200",
+                "unit_price": 10.1,
+                "moq": 100,
+                "lead_time_days": 15,
+                "valid_until": "2027-02-15",
+                "rejection_reason": "MOQ 100 גדול מהכמות המבוקשת 10"
+              },
+              {
+                "supplier_id": "SUP-10",
+                "name": "Kappa Global",
+                "item": "P-200",
+                "unit_price": 12.9,
+                "moq": 250,
+                "lead_time_days": 20,
+                "valid_until": "2027-03-15",
+                "rejection_reason": "MOQ 250 גדול מהכמות המבוקשת 10"
+              }
+            ],
+            "message": "אין הצעה תקפה אחת, אי אפשר להמליץ"
+          }
+        }
+      ],
+      "est_api_calls": 3,
+      "latency_s": 106.07,
+      "error": null
+    },
+    {
+      "id": 16,
+      "category": "edge",
+      "question": "אני צריך 500 יחידות P-200 עד 25.12.2026. מי יכול לספק?",
+      "passed": false,
+      "reason": "שגיאת הרצה: הגענו למגבלת קצב/מכסה ב-Google AI Studio (שגיאה 429). נסה שוב בעוד רגע או החלף מודל בסרגל הצד.",
+      "failure_category": "לא קרא לכלי",
+      "answer": "הגענו למגבלת קצב/מכסה ב-Google AI Studio (שגיאה 429). נסה שוב בעוד רגע או החלף מודל בסרגל הצד.",
+      "recommended_id": null,
+      "tool_calls": [],
+      "est_api_calls": 1,
+      "latency_s": 0.479,
+      "error": "הגענו למגבלת קצב/מכסה ב-Google AI Studio (שגיאה 429). נסה שוב בעוד רגע או החלף מודל בסרגל הצד."
+    }
+  ]
+}

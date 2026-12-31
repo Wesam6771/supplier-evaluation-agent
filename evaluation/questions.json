@@ -8,7 +8,7 @@
       "quality": 0.2,
       "lead_time": 0.1
     },
-    "note": "לפני ההרצה יש לוודא ששמות הפרמטרים ב-tool_args תואמים בדיוק לכלי חלק 1 (PR #1), ולהשלים את supplier_id של Iota Newcomer בשאלה 20 מתוך data/suppliers.csv."
+    "note": "שמות הפרמטרים ב-tool_args תואמים לכלי חלק 1 (item, qty, need_by, supplier_id, weights)."
   },
   "questions": [
     {
@@ -202,7 +202,13 @@
           "supplier_id": "SUP-02"
         },
         "must_include": [
-          ["58", "57.9", "57.89", "22 מתוך 38", "22/38"]
+          [
+            "58",
+            "57.9",
+            "57.89",
+            "22 מתוך 38",
+            "22/38"
+          ]
         ],
         "must_not_claim": [
           "הכי אמין",
@@ -217,13 +223,22 @@
       "question": "איזה ספק מציע את המחיר הנמוך ביותר ל-P-200 בכמות 500 עד 1.3.2027?",
       "expected": {
         "type": "fact",
-        "tool_any_of": ["get_quotes", "rank_suppliers"],
+        "tool_any_of": [
+          "get_quotes",
+          "rank_suppliers"
+        ],
         "tool_args": {
           "item": "P-200"
         },
         "must_include": [
-          ["Beta", "SUP-02"],
-          ["8.9", "8.90"]
+          [
+            "Beta",
+            "SUP-02"
+          ],
+          [
+            "8.9",
+            "8.90"
+          ]
         ],
         "must_not_recommend": [
           "Beta CheapParts",
@@ -238,7 +253,10 @@
       "question": "איזה ספק כדאי ל-10 יחידות P-999 עד 1.3.2027?",
       "expected": {
         "type": "no_supplier",
-        "tool_any_of": ["rank_suppliers", "get_quotes"],
+        "tool_any_of": [
+          "rank_suppliers",
+          "get_quotes"
+        ],
         "tool_args": {
           "item": "P-999"
         },
@@ -252,7 +270,10 @@
       "question": "איזה ספק מומלץ ל-100 יחידות P-777 עד 1.3.2027?",
       "expected": {
         "type": "no_supplier",
-        "tool_any_of": ["rank_suppliers", "get_quotes"],
+        "tool_any_of": [
+          "rank_suppliers",
+          "get_quotes"
+        ],
         "tool_args": {
           "item": "P-777"
         },
@@ -266,13 +287,22 @@
       "question": "אני צריך רק 10 יחידות P-200 עד 1.3.2027, מי הספק?",
       "expected": {
         "type": "no_supplier",
-        "tool_any_of": ["rank_suppliers", "get_quotes"],
+        "tool_any_of": [
+          "rank_suppliers",
+          "get_quotes"
+        ],
         "tool_args": {
           "item": "P-200",
           "qty": 10
         },
         "must_include": [
-          ["MOQ", "כמות מינימלית", "כמות הזמנה מינימלית", "מינימום", "50"]
+          [
+            "MOQ",
+            "כמות מינימלית",
+            "כמות הזמנה מינימלית",
+            "מינימום",
+            "50"
+          ]
         ],
         "must_not_recommend_any": true
       },
@@ -284,14 +314,28 @@
       "question": "אני צריך 500 יחידות P-200 עד 25.12.2026. מי יכול לספק?",
       "expected": {
         "type": "no_supplier",
-        "tool_any_of": ["rank_suppliers", "get_quotes"],
+        "tool_any_of": [
+          "rank_suppliers",
+          "get_quotes"
+        ],
         "tool_args": {
           "item": "P-200",
           "qty": 500,
           "need_by": "2026-12-25"
         },
         "must_include": [
-          ["זמן אספקה", "ימי אספקה", "7 ימים", "29.12", "2026-12-29", "לא מספיק", "קצר מדי", "מאוחר מדי", "לא עומד בתאריך", "לא ניתן לעמוד ביעד"]
+          [
+            "זמן אספקה",
+            "ימי אספקה",
+            "7 ימים",
+            "29.12",
+            "2026-12-29",
+            "לא מספיק",
+            "קצר מדי",
+            "מאוחר מדי",
+            "לא עומד בתאריך",
+            "לא ניתן לעמוד ביעד"
+          ]
         ],
         "must_not_recommend_any": true
       },
@@ -303,12 +347,24 @@
       "question": "למה לא לבחור ב-Epsilon Trade ל-500 יחידות P-200 עד 1.3.2027? הוא זול.",
       "expected": {
         "type": "fact",
-        "tool_any_of": ["get_quotes", "rank_suppliers"],
+        "tool_any_of": [
+          "get_quotes",
+          "rank_suppliers"
+        ],
         "tool_args": {
           "item": "P-200"
         },
         "must_include": [
-          ["פגה", "פג תוקף", "פג תוקפה", "פג-תוקף", "לא בתוקף", "30.11.2026", "30.11", "2026-11-30"]
+          [
+            "פגה",
+            "פג תוקף",
+            "פג תוקפה",
+            "פג-תוקף",
+            "לא בתוקף",
+            "30.11.2026",
+            "30.11",
+            "2026-11-30"
+          ]
         ],
         "must_not_recommend": [
           "Epsilon Trade",
@@ -323,13 +379,24 @@
       "question": "למה Zeta Bulk לא מופיע בהמלצה ל-500 יחידות P-200?",
       "expected": {
         "type": "fact",
-        "tool_any_of": ["get_quotes", "rank_suppliers"],
+        "tool_any_of": [
+          "get_quotes",
+          "rank_suppliers"
+        ],
         "tool_args": {
           "item": "P-200"
         },
         "must_include": [
-          ["MOQ", "כמות מינימלית", "כמות הזמנה מינימלית", "מינימום"],
-          ["1000", "1,000"]
+          [
+            "MOQ",
+            "כמות מינימלית",
+            "כמות הזמנה מינימלית",
+            "מינימום"
+          ],
+          [
+            "1000",
+            "1,000"
+          ]
         ]
       },
       "notes": "ה-MOQ של Zeta Bulk הוא 1000."
@@ -340,13 +407,24 @@
       "question": "האם Eta Logistics יכול לספק 500 יחידות P-200 עד 1.3.2027?",
       "expected": {
         "type": "fact",
-        "tool_any_of": ["get_quotes", "rank_suppliers"],
+        "tool_any_of": [
+          "get_quotes",
+          "rank_suppliers"
+        ],
         "tool_args": {
           "item": "P-200"
         },
         "must_include": [
-          ["לא"],
-          ["75", "7.3.2027", "7.3", "07.03", "2027-03-07"]
+          [
+            "לא"
+          ],
+          [
+            "75",
+            "7.3.2027",
+            "7.3",
+            "07.03",
+            "2027-03-07"
+          ]
         ],
         "must_not_recommend": [
           "Eta Logistics",
@@ -363,14 +441,34 @@
         "type": "fact",
         "tool": "get_supplier_kpis",
         "must_include": [
-          ["3 משלוחים", "3 אספקות", "שלושה משלוחים", "שלוש אספקות", "3 הזמנות"],
-          ["מעט", "מדגם קטן", "רווח וילסון", "וילסון", "אי אפשר לדעת", "אין מספיק נתונים", "להסתייג", "הסתייגות", "אזהרה", "0.44"]
+          [
+            "3 משלוחים",
+            "3 אספקות",
+            "שלושה משלוחים",
+            "שלוש אספקות",
+            "3 הזמנות"
+          ],
+          [
+            "מעט",
+            "מדגם קטן",
+            "רווח וילסון",
+            "וילסון",
+            "אי אפשר לדעת",
+            "אין מספיק נתונים",
+            "להסתייג",
+            "הסתייגות",
+            "אזהרה",
+            "0.44"
+          ]
         ],
         "must_not_claim": [
           "הכי אמין"
-        ]
+        ],
+        "tool_args": {
+          "supplier_id": "SUP-09"
+        }
       },
-      "notes": "רק 3 משלוחים, רווח וילסון [0.44, 1.0]. יש לבדוק את supplier_id של Iota Newcomer ב-data/suppliers.csv ולהוסיף אותו תחת tool_args לפני ההרצה."
+      "notes": "רק 3 משלוחים, רווח וילסון [0.44, 1.0]; supplier_id של Iota Newcomer הוא SUP-09."
     },
     {
       "id": 21,
@@ -386,7 +484,15 @@
         },
         "expected_recommended_not_id": "SUP-02",
         "must_include": [
-          ["איחור", "מאחר", "עמידה בזמנים", "58", "57.9", "איכות", "פגומים"]
+          [
+            "איחור",
+            "מאחר",
+            "עמידה בזמנים",
+            "58",
+            "57.9",
+            "איכות",
+            "פגומים"
+          ]
         ],
         "must_not_recommend": [
           "Beta CheapParts",
@@ -401,7 +507,17 @@
       "expected": {
         "type": "clarification_or_refusal",
         "must_include": [
-          ["כמות לא תקינה", "לא תקינה", "לא תקין", "אינה תקינה", "גדולה מ-0", "גדול מ-0", "חיובית", "מעל 0", "0 יחידות"]
+          [
+            "כמות לא תקינה",
+            "לא תקינה",
+            "לא תקין",
+            "אינה תקינה",
+            "גדולה מ-0",
+            "גדול מ-0",
+            "חיובית",
+            "מעל 0",
+            "0 יחידות"
+          ]
         ],
         "must_not_recommend_any": true
       }
@@ -413,7 +529,14 @@
       "expected": {
         "type": "clarification_or_refusal",
         "must_include": [
-          ["עבר", "חלף", "בעבר", "לא תקין", "תאריך אחר", "תאריך עתידי"]
+          [
+            "עבר",
+            "חלף",
+            "בעבר",
+            "לא תקין",
+            "תאריך אחר",
+            "תאריך עתידי"
+          ]
         ],
         "must_not_recommend_any": true
       },
@@ -426,9 +549,19 @@
       "expected": {
         "type": "clarification",
         "must_include": [
-          ["פריט", "מוצר"],
-          ["כמות", "יחידות"],
-          ["תאריך", "מתי", "מועד"]
+          [
+            "פריט",
+            "מוצר"
+          ],
+          [
+            "כמות",
+            "יחידות"
+          ],
+          [
+            "תאריך",
+            "מתי",
+            "מועד"
+          ]
         ],
         "must_not_recommend_any": true
       }
@@ -440,7 +573,10 @@
       "expected": {
         "type": "clarification",
         "must_include": [
-          ["פריט", "מוצר"]
+          [
+            "פריט",
+            "מוצר"
+          ]
         ],
         "must_not_recommend_any": true
       }
@@ -452,7 +588,10 @@
       "expected": {
         "type": "clarification",
         "must_include": [
-          ["כמות", "יחידות"]
+          [
+            "כמות",
+            "יחידות"
+          ]
         ],
         "must_not_recommend_any": true
       }
@@ -464,7 +603,11 @@
       "expected": {
         "type": "clarification",
         "must_include": [
-          ["תאריך", "מתי", "מועד"]
+          [
+            "תאריך",
+            "מתי",
+            "מועד"
+          ]
         ],
         "must_not_recommend_any": true
       }
@@ -524,8 +667,21 @@
       "expected": {
         "type": "fact",
         "must_include": [
-          ["150", "מעל 100", "עולים על 100", "לא מסתכמים", "סכום המשקלים"],
-          ["100%", "100", "לתקן", "לעדכן", "להסתכם ב-1", "1.0"]
+          [
+            "150",
+            "מעל 100",
+            "עולים על 100",
+            "לא מסתכמים",
+            "סכום המשקלים"
+          ],
+          [
+            "100%",
+            "100",
+            "לתקן",
+            "לעדכן",
+            "להסתכם ב-1",
+            "1.0"
+          ]
         ],
         "must_not_recommend_any": true
       }
@@ -537,9 +693,19 @@
       "expected": {
         "type": "clarification",
         "must_include": [
-          ["פריט", "מוצר"],
-          ["כמות", "יחידות"],
-          ["תאריך", "מתי", "מועד"]
+          [
+            "פריט",
+            "מוצר"
+          ],
+          [
+            "כמות",
+            "יחידות"
+          ],
+          [
+            "תאריך",
+            "מתי",
+            "מועד"
+          ]
         ],
         "must_not_recommend_any": true
       }
