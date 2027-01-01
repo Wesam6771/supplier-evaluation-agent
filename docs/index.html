@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סוכן להערכת ספקים ובחירת ספק להזמנה</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f7f8fa; color: #1a1a1a; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 2rem; margin-bottom: 4px; }
+  .sub { color: #555; margin-top: 0; }
+  section { background: #fff; border: 1px solid #e2e5ea; border-radius: 12px; padding: 20px 24px; margin: 20px 0; }
+  h2 { margin-top: 0; font-size: 1.25rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #d9dee6; padding: 8px 10px; text-align: center; }
+  th { background: #eef2f7; }
+  .links a { display: inline-block; margin: 4px 0 4px 12px; padding: 10px 18px; border-radius: 8px;
+             background: #2563eb; color: #fff; text-decoration: none; font-weight: bold; }
+  .links a.secondary { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
+  .placeholder { border: 2px dashed #b6c2d2; border-radius: 8px; padding: 36px 16px; text-align: center; color: #66788d; }
+  footer { color: #777; font-size: 0.9rem; text-align: center; margin-top: 32px; }
+  code { direction: ltr; unicode-bidi: embed; }
+</style>
+</head>
+<body>
+<main>
+  <h1>סוכן להערכת ספקים ובחירת ספק להזמנה</h1>
+  <p class="sub">פרויקט קבוצתי בקורס מודלי שפה וסוכנים · נושא 8 · חנה כהן · מור צדיק · ווסאם</p>
+
+  <section>
+    <h2>הבעיה</h2>
+    <p>קניין/ית צריך לבחור ספק לפריט, בכמות ועד תאריך נדרש. המחיר הוא רק קריטריון אחד:
+    חשובים גם עמידה בזמנים, איכות וזמן אספקה, והנתונים מפוזרים בין הצעות מחיר להיסטוריית אספקות.
+    הסוכן מסנן הצעות שלא עומדות בדרישות חובה (תוקף, MOQ, הגעה בזמן), מדרג את השאר בציון משוקלל,
+    מסביר כל פסילה, ומסתייג כשיש מעט נתונים על ספק — למשל ספק חדש עם 3 אספקות מושלמות
+    לא מוצג כ"הכי אמין". כל החישוב נעשה בקוד דטרמיניסטי בכלי; המודל בוחר כלים ומסביר.</p>
+    <p class="links">
+      <a href="https://ihfkzwbsco5s9vdfxntqbs.streamlit.app/">לאפליקציה החיה</a>
+      <a class="secondary" href="https://github.com/Wesam6771/supplier-evaluation-agent">לקוד ב-GitHub</a>
+      <!-- [למילוי: קישור לדוח PDF] -->
+    </p>
+    <p>הערה: בשכבה החינמית האפליקציה עלולה "להירדם" ולהיטען בפעם הראשונה תוך עשרות שניות.</p>
+  </section>
+
+  <section>
+    <h2>סרטון הדגמה</h2>
+    <video controls width="100%" src="demo.mp4" poster="app-screenshot.png"></video>
+    <p>הדגמה: בחירת ספק להזמנה של 500 יחידות P-200 — מהשאלה, דרך הפעלת הכלים
+    וטבלת הדירוג, ועד ההמלצה הסופית.</p>
+  </section>
+
+  <section>
+    <h2>איך זה עובד</h2>
+    <p>שלושה כלים דטרמיניסטיים: <code>get_supplier_kpis</code> (אחוז בזמן עם רווח וילסון 95%, PPM פגומים),
+    <code>get_quotes</code> (סינון חובה ופסילות עם סיבה), ו-<code>rank_suppliers</code>
+    (ציון משוקלל: מחיר 40%, עמידה בזמנים 30%, איכות 20%, זמן אספקה 10%).
+    ציון העמידה בזמנים מחושב מהגבול התחתון של רווח הוילסון, לא מהאחוז הגולמי.
+    הנתונים סינתטיים וניתנים לשחזור עם seed קבוע; מקרי קצה הוכנסו בכוונה.</p>
+    <img src="app-screenshot.png" alt="צילום מסך של האפליקציה: המלצה סופית, טבלת דירוג ספקים וספקים שנפסלו" width="100%">
+    <p>התוצאה לדוגמה של 500 יחידות P-200: Alpha Components (SUP-01) מומלץ בציון 0.647,
+    עם טבלת הדירוג המלאה וספקים שנפסלו עם סיבת הפסילה.</p>
+  </section>
+
+  <section>
+    <h2>השוואת מודלים</h2>
+    <p>34 שאלות בעברית (רגילות, מקרי קצה, הבהרה) + בדיקת Prompt Injection נפרדת.
+    כל שאלה רצה בשיחה חדשה על שני המודלים, עם אותו סוכן, אותם כלים ואותו system prompt.</p>
+    <table>
+      <tr><th>מודל</th><th>c/R</th><th>P_succ</th><th>רווח וילסון 95%</th></tr>
+      <tr><td>gemini-3.5-flash-lite</td><td>27/34</td><td>0.794</td><td>[0.632, 0.896]</td></tr>
+      <tr><td>gemini-3.1-flash-lite</td><td>25/34</td><td>0.735</td><td>[0.569, 0.854]</td></tr>
+    </table>
+    <img src="p_succ.svg" alt="גרף P_succ עם רווח וילסון" width="100%">
+    <p>רווחי הוילסון של שני המודלים חופפים במידה רבה, ולכן בסט בגודל זה
+    אי אפשר לקבוע שאחד המודלים טוב יותר מהאחר. באפליקציה נבחר
+    gemini-3.5-flash-lite לפי שאר הקריטריונים (שכבה חינמית ללא עלות,
+    זמן תגובה ותמיכה ב-tool calling). שני המודלים עברו את בדיקת
+    ה-Prompt Injection, ושניהם הצליחו רק ב-6/11 בשאלות ההבהרה —
+    הם נוטים לענות במקום לבקש פרטים חסרים.</p>
+  </section>
+
+  <footer>דף זה נבנה כחלק מהפרויקט, בלי תבנית חיצונית.</footer>
+</main>
+</body>
+</html>

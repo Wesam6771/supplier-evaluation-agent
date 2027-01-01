@@ -7,22 +7,26 @@ SUPPLIER_ALIASES = {
     "SUP-01": ("Alpha Components", "Alpha"),
     "SUP-02": ("Beta CheapParts", "Beta"),
     "SUP-03": ("Gamma Industrial", "Gamma"),
+    "SUP-04": ("Delta Supply", "Delta"),
+    "SUP-05": ("Epsilon Trade", "Epsilon"),
     "SUP-06": ("Zeta Bulk", "Zeta"),
+    "SUP-07": ("Eta Logistics", "Eta"),
     "SUP-08": ("Theta Parts", "Theta"),
-    "Epsilon Trade": ("Epsilon Trade", "Epsilon"),
-    "Eta Logistics": ("Eta Logistics", "Eta"),
-    "Iota Newcomer": ("Iota Newcomer", "Iota"),
+    "SUP-09": ("Iota Newcomer", "Iota"),
+    "SUP-10": ("Kappa Global", "Kappa"),
 }
 
 SUPPLIER_PATTERNS = {
     "SUP-01": ("Alpha Components", "Alpha", "SUP-01"),
     "SUP-02": ("Beta CheapParts", "Beta", "SUP-02"),
     "SUP-03": ("Gamma Industrial", "Gamma", "SUP-03"),
+    "SUP-04": ("Delta Supply", "Delta", "SUP-04"),
+    "SUP-05": ("Epsilon Trade", "Epsilon", "SUP-05"),
     "SUP-06": ("Zeta Bulk", "Zeta", "SUP-06"),
+    "SUP-07": ("Eta Logistics", "Eta", "SUP-07"),
     "SUP-08": ("Theta Parts", "Theta", "SUP-08"),
-    "Epsilon Trade": ("Epsilon Trade", "Epsilon", "SUP-04"),
-    "Eta Logistics": ("Eta Logistics", "Eta", "SUP-07"),
-    "Iota Newcomer": ("Iota Newcomer", "Iota", "SUP-09"),
+    "SUP-09": ("Iota Newcomer", "Iota", "SUP-09"),
+    "SUP-10": ("Kappa Global", "Kappa", "SUP-10"),
 }
 
 
